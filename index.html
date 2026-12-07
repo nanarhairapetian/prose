@@ -1,529 +1,1210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F4F1EA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose — bespoke skincare, made to order</title>
+<meta name="description" content="Prose. Skin isn't a trend, it's an organ. Three custom-formulated steps, blended to order in New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --canvas:#F4F1EA;
+  --stone:#EAE5DC;
+  --moss:#2F3E28;
+  --ink:#1E1E1C;
+  --hair:rgba(30,30,28,.18);
+  --hair-soft:rgba(30,30,28,.10);
+  --hair-light:rgba(244,241,234,.30);
 
-  <title>Prose — Custom Skincare, Made for You</title>
+  --serif:"EB Garamond","Adobe Garamond Pro",Garamond,"Times New Roman",serif;
+  --mono:"LL Lettera Mona","Space Mono","IBM Plex Mono","Courier Prime",ui-monospace,monospace;
 
-  <meta name="description" content="Skincare tailored to your individual biology. Discover the Prose custom three-step skincare ritual.">
+  --gutter:clamp(20px,4.2vw,64px);
+  --section:clamp(72px,10vw,150px);
+  --hh:72px;
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 
-  <link rel="stylesheet" href="style.css">
+@font-face{
+  font-family:"LL Lettera Mona";
+  src:local("LL Lettera Mona"),local("LetteraMona-Regular"),local("Lettera Mona");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:15px;
+  line-height:1.55;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--moss);color:var(--canvas)}
+
+.wrap{
+  width:100%;
+  max-width:1560px;
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ============================================================
+   TYPE UTILITIES
+   ============================================================ */
+.eyebrow{
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  opacity:.55;
+  display:inline-block;
+}
+.rule{height:1px;background:var(--hair);border:0;margin:0}
+
+/* typewriter */
+.word{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0;will-change:opacity}
+.is-typed .ch{animation:chIn .001s linear forwards;animation-delay:calc(var(--i) * 34ms)}
+@keyframes chIn{to{opacity:1}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  padding:17px 32px;
+  border:1px solid var(--ink);
+  border-radius:0;
+  color:var(--ink);
+  background:transparent;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--ink);color:var(--canvas)}
+.btn-ghost{border-color:var(--canvas);color:var(--canvas)}
+.btn-ghost:hover{background:var(--canvas);color:var(--moss);border-color:var(--canvas)}
+.btn-solid{background:var(--moss);border-color:var(--moss);color:var(--canvas)}
+.btn-solid:hover{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.btn-sm{padding:12px 22px;font-size:10px;letter-spacing:.13em}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:200;
+  height:var(--hh);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-inline:var(--gutter);
+  --hc:rgba(244,241,234,.94);
+  color:var(--hc);
+  border-bottom:1px solid transparent;
+  transition:background-color .55s ease,color .55s ease,border-color .55s ease,backdrop-filter .55s ease;
+}
+.site-header.is-scrolled{
+  --hc:var(--ink);
+  background:rgba(244,241,234,.88);
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);
+  backdrop-filter:blur(16px) saturate(1.1);
+  border-bottom-color:rgba(30,30,28,.15);
+}
+
+.nav-left{display:flex;align-items:center;gap:clamp(18px,2.2vw,38px)}
+.nav-left a{
+  font-size:12px;letter-spacing:.06em;
+  position:relative;padding-block:4px;
+}
+.nav-left a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:currentColor;transition:right .45s var(--ease);
+}
+.nav-left a:hover::after{right:0}
+
+.nav-cta{
+  border:1px solid var(--hc);
+  color:var(--hc);
+  padding:12px 24px;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  transition:background-color .22s ease,color .22s ease;
+}
+.nav-cta:hover{background:var(--hc);color:var(--canvas)}
+
+.brand-mini{
+  font-family:var(--serif);
+  font-size:26px;line-height:1;
+  letter-spacing:-.03em;
+  display:none;
+}
+.burger{
+  display:none;
+  width:26px;height:16px;
+  position:relative;
+  flex:0 0 auto;
+}
+.burger span{
+  position:absolute;left:0;height:1px;width:100%;
+  background:currentColor;
+  transition:transform .4s var(--ease),width .4s var(--ease);
+}
+.burger span:nth-child(1){top:3px}
+.burger span:nth-child(2){top:11px;width:70%}
+.quiz-mini{display:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  height:100vh;height:100svh;
+  min-height:560px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+}
+.hero-media{
+  position:absolute;
+  inset:-8% 0 -8% 0;
+  z-index:-2;
+  will-change:transform;
+}
+.hero-media svg{width:100%;height:100%}
+.hero-vignette{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 78% 70% at 50% 44%,rgba(15,22,12,0) 30%,rgba(15,22,12,.34) 72%,rgba(15,22,12,.58) 100%),
+    linear-gradient(to bottom,rgba(15,22,12,.34) 0%,rgba(15,22,12,0) 26%,rgba(15,22,12,0) 68%,rgba(15,22,12,.42) 100%);
+  pointer-events:none;
+}
+.hero-content{
+  text-align:center;
+  padding-inline:var(--gutter);
+  color:var(--canvas);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:heroIn 1.4s var(--ease) both .15s;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.hero-word{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(4.5rem,11vw,9.5rem);
+  line-height:.82;
+  letter-spacing:-.03em;
+  margin:0;
+  text-shadow:0 2px 40px rgba(10,16,8,.28);
+}
+.hero-tagline{
+  font-size:clamp(1rem,1.6vw,1.35rem);
+  letter-spacing:.02em;
+  line-height:1.5;
+  margin:clamp(22px,3vw,36px) 0 0;
+  max-width:24ch;
+  min-height:1.5em;
+}
+.hero-cta{margin-top:clamp(30px,4vw,48px)}
+.hero-foot{
+  position:absolute;
+  left:var(--gutter);right:var(--gutter);bottom:clamp(20px,3vw,34px);
+  display:flex;justify-content:space-between;gap:20px;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(244,241,234,.62);
+  pointer-events:none;
+}
+
+/* ============================================================
+   MANIFESTO
+   ============================================================ */
+.manifesto{
+  padding-block:var(--section);
+}
+.man-top{
+  display:flex;justify-content:space-between;gap:20px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--hair);
+  margin-bottom:clamp(36px,5vw,72px);
+}
+.man-grid{
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  gap:clamp(34px,6vw,110px);
+  align-items:start;
+}
+.man-lead{
+  font-size:clamp(1.45rem,2.9vw,2.5rem);
+  line-height:1.28;
+  letter-spacing:-.015em;
+  margin:0;
+  font-weight:400;
+  max-width:19ch;
+}
+.man-lead em{font-style:normal;color:var(--moss)}
+.man-body p{
+  margin:0 0 1.35em;
+  font-size:14px;
+  line-height:1.75;
+  max-width:46ch;
+  opacity:.82;
+}
+.man-stats{
+  list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;
+  border-top:1px solid var(--hair);
+}
+.man-stats li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:14px 0;
+  border-bottom:1px solid var(--hair-soft);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.man-stats li span:first-child{opacity:.5}
+.man-stats li span:last-child{color:var(--moss)}
+
+/* ============================================================
+   BENTO
+   ============================================================ */
+.bento{
+  padding-bottom:var(--section);
+  display:grid;
+  grid-template-columns:55fr 45fr;
+  gap:clamp(20px,3vw,48px);
+  align-items:start;
+}
+.bento-right{
+  display:grid;
+  gap:clamp(20px,3vw,40px);
+  padding-top:clamp(40px,8vw,140px);
+}
+.media{
+  position:relative;
+  overflow:hidden;
+  background:var(--stone);
+  margin:0;
+}
+.media-inner{
+  position:absolute;inset:0;
+  transform:scale(1.06);
+  transition:transform 1.5s var(--ease);
+}
+.media-inner svg{width:100%;height:100%}
+.reveal.is-visible .media-inner{transform:scale(1)}
+.media-tall{aspect-ratio:4/5}
+.media-sq{aspect-ratio:5/4}
+.media-tall .media-inner,.media-sq .media-inner{position:absolute;inset:0}
+
+.caption{
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.5;
+  margin-top:16px;
+}
+.bento-note{
+  padding:clamp(4px,1vw,14px) 0;
+  max-width:34ch;
+}
+.bento-note h3{
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  margin:0 0 12px;font-weight:400;color:var(--moss);
+}
+.bento-note p{
+  margin:0;font-size:13.5px;line-height:1.72;opacity:.78;
+}
+
+/* ============================================================
+   REGIMEN
+   ============================================================ */
+.regimen{
+  border-top:1px solid var(--hair);
+  padding-block:var(--section);
+}
+.regimen-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:32px;
+  margin-bottom:clamp(44px,6vw,84px);
+}
+.regimen-title{
+  font-size:clamp(1.5rem,3.1vw,2.6rem);
+  line-height:1.18;
+  letter-spacing:-.015em;
+  font-weight:400;
+  margin:0;
+  max-width:16ch;
+  text-align:right;
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+.step{
+  padding-inline:clamp(18px,2.6vw,44px);
+  display:flex;
+  flex-direction:column;
+}
+.step:first-child{padding-left:0}
+.step:last-child{padding-right:0}
+.step + .step{border-left:1px solid var(--hair)}
+.step .media{aspect-ratio:1/1;margin-bottom:clamp(24px,2.6vw,36px)}
+.step .media-inner svg{transition:transform .7s var(--ease)}
+.step.is-visible:hover .media-inner svg{transform:scale(1.03)}
+
+.step-num{
+  display:block;
+  font-size:11px;letter-spacing:.2em;
+  color:var(--moss);
+  margin-bottom:14px;
+  min-height:1.5em;
+}
+.step-name{
+  font-size:clamp(12px,1.1vw,13.5px);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:400;
+  margin:0 0 16px;
+}
+.step-copy{
+  font-size:13.5px;
+  line-height:1.72;
+  margin:0 0 clamp(26px,3vw,38px);
+  opacity:.76;
+  max-width:34ch;
+  flex:1 0 auto;
+}
+.step .btn{align-self:flex-start}
+
+/* ============================================================
+   TEXTURE STRIP
+   ============================================================ */
+.texture{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  background:var(--stone);
+  border-top:1px solid var(--hair);
+  border-bottom:1px solid var(--hair);
+}
+.texture-media{
+  position:relative;
+  overflow:hidden;
+  min-height:clamp(300px,44vw,560px);
+}
+.texture-media .media-inner{position:absolute;inset:0}
+.texture-media svg{width:100%;height:100%}
+.texture-specs{
+  padding:clamp(32px,4.5vw,74px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:clamp(30px,4vw,60px);
+}
+.texture-specs .big{
+  font-size:clamp(1.1rem,1.9vw,1.55rem);
+  line-height:1.4;
+  letter-spacing:.02em;
+  margin:0;
+  max-width:22ch;
+}
+.spec-list{
+  list-style:none;margin:0;padding:0;
+  border-top:1px solid var(--hair);
+}
+.spec-list li{
+  display:flex;justify-content:space-between;gap:16px;
+  padding:12px 0;
+  border-bottom:1px solid var(--hair-soft);
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+}
+.spec-list li span:first-child{opacity:.5}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{
+  padding-top:clamp(56px,7vw,110px);
+  overflow:hidden;
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:40px;
+  flex-wrap:wrap;
+  padding-bottom:clamp(40px,6vw,80px);
+}
+.footer-nav{
+  display:flex;
+  gap:clamp(24px,3vw,64px);
+  flex-wrap:wrap;
+}
+.footer-nav a{
+  font-size:12px;letter-spacing:.06em;
+  position:relative;padding-bottom:3px;
+}
+.footer-nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:currentColor;transition:right .45s var(--ease);
+}
+.footer-nav a:hover::after{right:0}
+
+.footer-watermark{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(7rem,25.5vw,24rem);
+  line-height:.7;
+  letter-spacing:-.045em;
+  color:rgba(30,30,28,.075);
+  text-align:center;
+  user-select:none;
+  pointer-events:none;
+  margin-bottom:-.06em;
+}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:22px 0 30px;
+  border-top:1px solid var(--hair-soft);
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.55;
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width:1024px){
+  .man-grid{grid-template-columns:1fr;gap:clamp(28px,5vw,48px)}
+  .man-lead{max-width:24ch}
+  .bento{grid-template-columns:1fr;gap:clamp(28px,5vw,56px)}
+  .bento-right{padding-top:0;grid-template-columns:1fr 1fr;align-items:start}
+  .bento-right .bento-note{grid-column:1/-1;order:-1}
+  .texture{grid-template-columns:1fr}
+  .texture-media{min-height:52vw}
+  .regimen-head{align-items:flex-start;flex-direction:column;gap:20px}
+  .regimen-title{text-align:left;max-width:20ch}
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+@media (max-width:767px){
+  :root{--hh:60px}
+
+  .nav-left,.nav-cta{display:none}
+  .brand-mini{display:block}
+  .burger{display:block}
+  .quiz-mini{display:block}
+
+  .hero{height:90vh;height:90svh;min-height:520px}
+  .hero-word{font-size:clamp(3.8rem,19vw,6rem)}
+  .hero-tagline{max-width:20ch;font-size:clamp(.95rem,4.1vw,1.1rem)}
+  .hero-foot{display:none}
+  .hero-cta{width:100%;max-width:340px}
+  .hero-cta .btn{width:100%}
+
+  .man-top{flex-direction:column;gap:8px}
+
+  .bento-right{grid-template-columns:1fr}
+  .bento-right .bento-note{order:0}
+  .media-tall{aspect-ratio:4/5}
+  .media-sq{aspect-ratio:4/5}
+
+  /* horizontal swipe carousel */
+  .steps{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    margin-inline:calc(-1 * var(--gutter));
+    padding-inline:var(--gutter);
+    padding-bottom:10px;
+    scrollbar-width:none;
+  }
+  .steps::-webkit-scrollbar{display:none}
+  .step{
+    flex:0 0 82%;
+    scroll-snap-align:center;
+    padding-inline:0;
+    border-left:0 !important;
+  }
+  .step + .step{border-left:0}
+  .step .media{aspect-ratio:4/5}
+  .step-copy{max-width:none}
+
+  .texture-specs{padding:32px var(--gutter) 40px}
+
+  .footer-top{flex-direction:column;align-items:stretch;gap:32px}
+  .footer-top .btn{align-self:flex-start}
+  .footer-bottom{flex-direction:column;gap:10px}
+}
+
+/* ============================================================
+   MOTION PREFERENCES
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .media-inner{transform:none !important}
+  .ch{opacity:1 !important}
+}
+</style>
 </head>
-
 <body>
 
-  <!-- HEADER -->
-  <header class="header" id="header">
+<!-- ============================================================
+     SVG SPRITE — apothecary objects
+     ============================================================ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1C2717"/>
+      <stop offset="14%" stop-color="#38492E"/>
+      <stop offset="34%" stop-color="#5C7750"/>
+      <stop offset="52%" stop-color="#41562F"/>
+      <stop offset="78%" stop-color="#26331F"/>
+      <stop offset="100%" stop-color="#141D10"/>
+    </linearGradient>
+    <linearGradient id="capG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#121A0F"/>
+      <stop offset="28%" stop-color="#3B4630"/>
+      <stop offset="58%" stop-color="#232D1D"/>
+      <stop offset="100%" stop-color="#0D130A"/>
+    </linearGradient>
+    <linearGradient id="labelG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4F1EA"/>
+      <stop offset="100%" stop-color="#DFD8C9"/>
+    </linearGradient>
+    <linearGradient id="creamG" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0%" stop-color="#FAF6EC"/>
+      <stop offset="52%" stop-color="#E7E0CF"/>
+      <stop offset="100%" stop-color="#CEC4AC"/>
+    </linearGradient>
+    <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9AA091"/>
+      <stop offset="30%" stop-color="#E4E4DC"/>
+      <stop offset="55%" stop-color="#B4B8AC"/>
+      <stop offset="100%" stop-color="#7C8274"/>
+    </linearGradient>
+    <linearGradient id="liquidG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A24E"/>
+      <stop offset="100%" stop-color="#8E6A25"/>
+    </linearGradient>
+    <radialGradient id="dropG" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="rgba(255,255,255,.94)"/>
+      <stop offset="36%" stop-color="rgba(212,228,203,.42)"/>
+      <stop offset="100%" stop-color="rgba(20,32,16,.05)"/>
+    </radialGradient>
 
-    <div class="header-inner">
+    <pattern id="linenP" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#EAE5DC"/>
+      <path d="M0 0V7M0 0H7" stroke="rgba(30,30,28,.055)" stroke-width="1"/>
+    </pattern>
+    <pattern id="linenDarkP" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#DED8CB"/>
+      <path d="M0 0V7M0 0H7" stroke="rgba(30,30,28,.06)" stroke-width="1"/>
+    </pattern>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
+    <filter id="shadowBlur"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="softBlur"><feGaussianBlur stdDeviation="7"/></filter>
 
-      <nav class="nav-left" aria-label="Main navigation">
-        <a href="#philosophy">the quiz</a>
-        <a href="#story">our story</a>
-        <a href="#products">shop</a>
-      </nav>
+    <!-- PUMP BOTTLE -->
+    <symbol id="b-pump" viewBox="0 0 200 420">
+      <rect x="34" y="132" width="132" height="266" rx="16" fill="url(#glassG)"/>
+      <rect x="47" y="152" width="11" height="222" rx="5.5" fill="rgba(255,255,255,.14)"/>
+      <rect x="150" y="152" width="7" height="220" rx="3.5" fill="rgba(0,0,0,.28)"/>
+      <rect x="84" y="104" width="32" height="34" fill="url(#glassG)"/>
+      <rect x="76" y="92" width="48" height="16" rx="2" fill="url(#capG)"/>
+      <rect x="93" y="52" width="14" height="44" fill="url(#capG)"/>
+      <rect x="58" y="34" width="84" height="24" rx="8" fill="url(#capG)"/>
+      <rect x="40" y="40" width="22" height="12" rx="4" fill="url(#capG)"/>
+      <rect x="52" y="196" width="96" height="120" rx="2" fill="url(#labelG)" opacity=".94"/>
+      <rect x="64" y="214" width="52" height="3" fill="rgba(30,30,28,.45)"/>
+      <rect x="64" y="226" width="34" height="3" fill="rgba(30,30,28,.22)"/>
+      <rect x="64" y="278" width="66" height="2" fill="rgba(30,30,28,.16)"/>
+      <rect x="64" y="288" width="46" height="2" fill="rgba(30,30,28,.16)"/>
+      <rect x="64" y="298" width="56" height="2" fill="rgba(30,30,28,.16)"/>
+    </symbol>
 
-      <a href="#home" class="header-logo">prose</a>
+    <!-- DROPPER BOTTLE -->
+    <symbol id="b-dropper" viewBox="0 0 200 420">
+      <rect x="54" y="166" width="92" height="232" rx="15" fill="url(#glassG)"/>
+      <rect x="65" y="184" width="9" height="192" rx="4.5" fill="rgba(255,255,255,.14)"/>
+      <rect x="130" y="184" width="6" height="190" rx="3" fill="rgba(0,0,0,.28)"/>
+      <rect x="82" y="140" width="36" height="32" fill="url(#glassG)"/>
+      <rect x="70" y="64" width="60" height="80" rx="6" fill="url(#capG)"/>
+      <g stroke="rgba(255,255,255,.10)" stroke-width="1.4">
+        <path d="M80 68V140M92 68V140M104 68V140M116 68V140M128 68V140"/>
+      </g>
+      <rect x="70" y="64" width="60" height="8" rx="3" fill="rgba(255,255,255,.10)"/>
+      <rect x="68" y="208" width="64" height="112" rx="2" fill="url(#labelG)" opacity=".94"/>
+      <rect x="78" y="224" width="34" height="3" fill="rgba(30,30,28,.45)"/>
+      <rect x="78" y="236" width="22" height="2.5" fill="rgba(30,30,28,.22)"/>
+      <rect x="78" y="284" width="44" height="2" fill="rgba(30,30,28,.16)"/>
+      <rect x="78" y="294" width="30" height="2" fill="rgba(30,30,28,.16)"/>
+    </symbol>
 
-      <a href="#quiz" class="header-cta">
-        discover yours
-      </a>
+    <!-- CLOSED JAR -->
+    <symbol id="b-jar" viewBox="0 0 320 220">
+      <rect x="34" y="82" width="252" height="122" rx="18" fill="url(#glassG)"/>
+      <rect x="48" y="98" width="14" height="92" rx="7" fill="rgba(255,255,255,.13)"/>
+      <rect x="26" y="52" width="268" height="36" rx="10" fill="url(#capG)"/>
+      <rect x="26" y="52" width="268" height="8" rx="4" fill="rgba(255,255,255,.09)"/>
+      <rect x="96" y="112" width="128" height="58" rx="2" fill="url(#labelG)" opacity=".93"/>
+      <rect x="110" y="126" width="52" height="3" fill="rgba(30,30,28,.45)"/>
+      <rect x="110" y="138" width="34" height="2.5" fill="rgba(30,30,28,.2)"/>
+      <rect x="110" y="152" width="66" height="2" fill="rgba(30,30,28,.14)"/>
+    </symbol>
 
-      <a href="#quiz" class="mobile-quiz">quiz</a>
+    <!-- OPEN JAR (cream visible) -->
+    <symbol id="b-jar-open" viewBox="0 0 320 220">
+      <rect x="34" y="88" width="252" height="118" rx="18" fill="url(#glassG)"/>
+      <ellipse cx="160" cy="94" rx="126" ry="26" fill="#1E2A19"/>
+      <ellipse cx="160" cy="92" rx="118" ry="22" fill="url(#creamG)"/>
+      <path d="M70 88c24-14 58-22 90-22s66 8 90 22" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <ellipse cx="120" cy="84" rx="30" ry="6" fill="rgba(255,255,255,.5)"/>
+      <ellipse cx="205" cy="98" rx="24" ry="5" fill="rgba(150,138,112,.22)"/>
+      <rect x="48" y="104" width="13" height="88" rx="6.5" fill="rgba(255,255,255,.13)"/>
+      <ellipse cx="160" cy="206" rx="126" ry="12" fill="rgba(0,0,0,.18)" opacity=".4"/>
+    </symbol>
+  </defs>
+</svg>
 
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <nav class="nav-left" aria-label="Primary">
+    <a href="#quiz">the quiz</a>
+    <a href="#story">our story</a>
+    <a href="#shop">shop</a>
+  </nav>
+
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+
+  <a class="brand-mini" href="#top" aria-label="prose — home">prose</a>
+
+  <div class="nav-right">
+    <a class="nav-cta" href="#quiz">discover yours</a>
+    <a class="quiz-mini" href="#quiz">quiz</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="hero-media" id="heroMedia" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="hSky" cx="46%" cy="34%" r="82%">
+          <stop offset="0%" stop-color="#4C6340"/>
+          <stop offset="42%" stop-color="#31422A"/>
+          <stop offset="100%" stop-color="#101A0E"/>
+        </radialGradient>
+        <linearGradient id="hLeaf1" x1="0%" y1="0%" x2="82%" y2="100%">
+          <stop offset="0%" stop-color="#5F7C4C"/>
+          <stop offset="48%" stop-color="#3B4F31"/>
+          <stop offset="100%" stop-color="#182314"/>
+        </linearGradient>
+        <linearGradient id="hLeaf2" x1="10%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stop-color="#445C38"/>
+          <stop offset="62%" stop-color="#293822"/>
+          <stop offset="100%" stop-color="#131C10"/>
+        </linearGradient>
+        <filter id="hSoft"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="hSoft2"><feGaussianBlur stdDeviation="11"/></filter>
+      </defs>
+
+      <rect width="1600" height="1000" fill="url(#hSky)"/>
+
+      <g filter="url(#hSoft)" opacity=".85">
+        <path d="M-200,820C120,520 420,700 700,540C980,380 1240,520 1800,300L1800,1200L-200,1200Z" fill="#1A2517"/>
+      </g>
+      <g filter="url(#hSoft2)" opacity=".7">
+        <path d="M-200,-200C220,-40 340,320 120,660C-60,930 -260,860 -320,700Z" fill="#15200F"/>
+      </g>
+
+      <!-- main leaf -->
+      <path d="M760,-200C1120,60 1400,380 1260,760C1140,1080 640,1180 360,980C60,770 60,380 300,120C460,-55 620,-200 760,-200Z" fill="url(#hLeaf1)"/>
+      <path d="M-60,780C240,700 520,860 700,1120L-60,1120Z" fill="url(#hLeaf2)" opacity=".92"/>
+
+      <!-- veins -->
+      <g fill="none" stroke="rgba(206,226,186,.15)" stroke-linecap="round">
+        <path d="M800,-160C790,180 740,520 600,1010" stroke-width="9"/>
+        <path d="M796,20C920,60 1060,150 1160,290" stroke-width="4"/>
+        <path d="M786,180C900,230 1020,330 1100,470" stroke-width="4"/>
+        <path d="M770,350C860,410 950,520 1010,650" stroke-width="3.5"/>
+        <path d="M744,520C810,590 870,690 900,790" stroke-width="3"/>
+        <path d="M792,60C700,120 600,230 540,360" stroke-width="4"/>
+        <path d="M778,240C680,300 580,410 520,540" stroke-width="3.5"/>
+        <path d="M752,430C660,500 580,610 540,720" stroke-width="3"/>
+      </g>
+
+      <!-- droplets injected by JS -->
+      <g id="droplets"></g>
+    </svg>
+  </div>
+
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-word">prose</h1>
+    <p class="hero-tagline" id="heroTagline" aria-label="skin isn't a trend, it's an organ">skin isn’t a trend, it’s an organ</p>
+    <div class="hero-cta">
+      <a class="btn btn-ghost" href="#quiz">discover yours</a>
+    </div>
+  </div>
+
+  <div class="hero-foot" aria-hidden="true">
+    <span>est. 2017 — new york</span>
+    <span>01 / 02 / 03</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     MANIFESTO
+     ============================================================ -->
+<section class="manifesto wrap" id="story">
+  <div class="man-top">
+    <span class="eyebrow">(01) — philosophy</span>
+    <span class="eyebrow">new york</span>
+  </div>
+
+  <div class="man-grid">
+    <h2 class="man-lead reveal">Mass production begins with an average. <em>Prose</em> begins with you.</h2>
+
+    <div class="man-body">
+      <p class="reveal">The industry formulates for a statistical person who has never existed. We start instead with a forty-question consultation — climate, water hardness, stress, hormones, the biology of your barrier — and mix, by hand, in small batches.</p>
+      <p class="reveal">Three products. Twelve million possible combinations. Nothing generic about it.</p>
+
+      <ul class="man-stats reveal">
+        <li><span>formulations</span><span>12,000,000+</span></li>
+        <li><span>questions</span><span>40</span></li>
+        <li><span>products in the regimen</span><span>03</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BENTO
+     ============================================================ -->
+<section class="bento wrap" id="shop">
+
+  <!-- LEFT FEATURE -->
+  <div class="bento-left">
+    <figure class="media media-tall reveal">
+      <div class="media-inner">
+        <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The three olive-green Prose bottles resting on textured linen">
+          <rect width="800" height="1000" fill="url(#linenP)"/>
+          <rect width="800" height="1000" fill="url(#linenP)" opacity=".8"/>
+          <ellipse cx="400" cy="880" rx="330" ry="34" fill="rgba(30,30,28,.16)" filter="url(#shadowBlur)"/>
+          <use href="#b-pump" x="110" y="368" width="220" height="462"/>
+          <use href="#b-dropper" x="330" y="410" width="200" height="420"/>
+          <use href="#b-jar" x="520" y="690" width="240" height="165"/>
+          <rect x="0" y="0" width="800" height="1000" fill="url(#linenDarkP)" opacity=".25"/>
+        </svg>
+      </div>
+    </figure>
+    <figcaption class="caption">01 — the three-step regimen, blended to order</figcaption>
+  </div>
+
+  <!-- RIGHT STAGGERED -->
+  <div class="bento-right">
+
+    <div class="bento-note reveal">
+      <h3>the apothecary method</h3>
+      <p>Every bottle is filled, labelled and dated by hand in our New York studio. Your name sits on the label. Your formula sits inside.</p>
     </div>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#philosophy">the quiz</a>
+    <figure class="media media-sq reveal">
+      <div class="media-inner">
+        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Overhead flat lay of Prose bottles on stone">
+          <rect width="800" height="640" fill="url(#linenDarkP)"/>
+          <g transform="rotate(-90 250 320)">
+            <use href="#b-dropper" x="150" y="110" width="200" height="420"/>
+          </g>
+          <g transform="rotate(-90 570 300)">
+            <use href="#b-pump" x="460" y="90" width="220" height="462"/>
+          </g>
+          <ellipse cx="250" cy="322" rx="180" ry="60" fill="rgba(30,30,28,.10)" filter="url(#shadowBlur)"/>
+          <ellipse cx="570" cy="302" rx="200" ry="64" fill="rgba(30,30,28,.10)" filter="url(#shadowBlur)"/>
+        </svg>
+      </div>
+    </figure>
+
+    <figure class="media media-sq reveal">
+      <div class="media-inner">
+        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Macro detail of the glass dropper and pipette">
+          <rect width="800" height="640" fill="#E2DCCC"/>
+          <rect width="800" height="640" fill="url(#linenP)" opacity=".55"/>
+          <ellipse cx="400" cy="560" rx="300" ry="52" fill="rgba(30,30,28,.14)" filter="url(#shadowBlur)"/>
+          <!-- pipette -->
+          <g transform="rotate(-16 400 340)">
+            <rect x="372" y="60" width="56" height="120" rx="12" fill="url(#metalG)"/>
+            <rect x="384" y="170" width="32" height="200" rx="6" fill="rgba(244,241,234,.55)" stroke="rgba(30,30,28,.16)"/>
+            <path d="M384 250h32v110l-16 42-16-42z" fill="url(#liquidG)" opacity=".85"/>
+            <rect x="388" y="178" width="7" height="150" rx="3.5" fill="rgba(255,255,255,.6)"/>
+          </g>
+          <!-- droplets -->
+          <g>
+            <ellipse cx="600" cy="470" rx="30" ry="26" fill="url(#dropG)"/>
+            <ellipse cx="600" cy="470" rx="30" ry="26" fill="none" stroke="rgba(255,255,255,.5)"/>
+            <ellipse cx="590" cy="460" rx="8" ry="6" fill="rgba(255,255,255,.9)"/>
+            <ellipse cx="180" cy="520" rx="22" ry="19" fill="url(#dropG)"/>
+            <ellipse cx="188" cy="512" rx="6" ry="4.5" fill="rgba(255,255,255,.9)"/>
+            <ellipse cx="520" cy="150" rx="15" ry="13" fill="url(#dropG)"/>
+            <ellipse cx="248" cy="170" rx="18" ry="16" fill="url(#dropG)"/>
+          </g>
+        </svg>
+      </div>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     REGIMEN
+     ============================================================ -->
+<section class="regimen" id="quiz">
+  <div class="wrap regimen-head">
+    <span class="eyebrow">(02) — the regimen</span>
+    <h2 class="regimen-title">Three bottles.<br>Yours alone.</h2>
+  </div>
+
+  <div class="wrap">
+    <div class="steps">
+
+      <!-- 01 -->
+      <article class="step reveal">
+        <figure class="media">
+          <div class="media-inner">
+            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Cleanser pump bottle">
+              <rect width="800" height="800" fill="url(#linenP)"/>
+              <ellipse cx="400" cy="720" rx="230" ry="26" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
+              <use href="#b-pump" x="270" y="230" width="260" height="546"/>
+            </svg>
+          </div>
+        </figure>
+        <span class="step-num" data-typewriter>01</span>
+        <h3 class="step-name">custom cleanser</h3>
+        <p class="step-copy">A tailored daily wash for a fresh, balanced base. Formulated without stripping your natural lipid barrier.</p>
+        <a class="btn" href="#quiz">take the quiz</a>
+      </article>
+
+      <!-- 02 -->
+      <article class="step reveal">
+        <figure class="media">
+          <div class="media-inner">
+            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Serum dropper bottle">
+              <rect width="800" height="800" fill="url(#linenDarkP)"/>
+              <ellipse cx="400" cy="720" rx="200" ry="24" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
+              <use href="#b-dropper" x="300" y="250" width="220" height="462"/>
+            </svg>
+          </div>
+        </figure>
+        <span class="step-num" data-typewriter>02</span>
+        <h3 class="step-name">custom serum</h3>
+        <p class="step-copy">A potent, highly targeted booster for specific skin needs — calibrated to your local climate, stress levels, and biology.</p>
+        <a class="btn" href="#quiz">take the quiz</a>
+      </article>
+
+      <!-- 03 -->
+      <article class="step reveal">
+        <figure class="media">
+          <div class="media-inner">
+            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Moisturizer open jar with whipped cream texture">
+              <rect width="800" height="800" fill="url(#linenP)"/>
+              <ellipse cx="400" cy="700" rx="270" ry="26" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
+              <use href="#b-jar-open" x="180" y="380" width="440" height="302"/>
+            </svg>
+          </div>
+        </figure>
+        <span class="step-num" data-typewriter>03</span>
+        <h3 class="step-name">custom moisturizer</h3>
+        <p class="step-copy">A deeply hydrating and barrier-supporting finish, custom-weighted for your skin’s exact moisture retention.</p>
+        <a class="btn btn-solid" href="#quiz">take the quiz</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TEXTURE STRIP
+     ============================================================ -->
+<section class="texture">
+  <div class="texture-media">
+    <div class="media-inner">
+      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Macro of the open jar revealing whipped cream texture">
+        <rect width="1000" height="620" fill="#DDD6C7"/>
+        <rect width="1000" height="620" fill="url(#linenP)" opacity=".5"/>
+        <ellipse cx="500" cy="330" rx="420" ry="230" fill="#1E2A19" opacity=".92"/>
+        <ellipse cx="500" cy="316" rx="392" ry="204" fill="url(#creamG)"/>
+        <path d="M180 300c70-70 190-116 320-116s250 46 320 116" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="4"/>
+        <ellipse cx="360" cy="270" rx="96" ry="26" fill="rgba(255,255,255,.55)"/>
+        <ellipse cx="620" cy="350" rx="110" ry="22" fill="rgba(150,138,112,.18)"/>
+        <ellipse cx="500" cy="420" rx="150" ry="26" fill="rgba(150,138,112,.14)"/>
+        <ellipse cx="500" cy="330" rx="420" ry="230" fill="none" stroke="rgba(30,30,28,.22)" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="texture-specs">
+    <div>
+      <span class="eyebrow">(03) — texture</span>
+      <p class="big" style="margin-top:18px">Whipped, not poured. Every batch is finished by hand the morning it ships.</p>
+    </div>
+
+    <ul class="spec-list">
+      <li><span>formula</span><span>01 / 02 / 03</span></li>
+      <li><span>batch</span><span>made to order</span></li>
+      <li><span>origin</span><span>new york</span></li>
+      <li><span>barrier</span><span>pH balanced</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#quiz">the quiz</a>
       <a href="#story">our story</a>
-      <a href="#products">shop</a>
-      <a href="#quiz">discover yours</a>
-    </div>
-
-  </header>
-
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-
-      <div class="hero-image" id="heroImage"></div>
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content">
-
-        <span class="hero-eyebrow reveal">
-          PERSONALIZED SKINCARE / EST. FOR YOU
-        </span>
-
-        <h1 class="hero-logo">prose</h1>
-
-        <p class="hero-tagline" id="heroTagline">
-          skin isn’t a trend, it’s an organ
-        </p>
-
-        <a href="#quiz" class="button button-light">
-          discover yours
-        </a>
-
-      </div>
-
-      <div class="hero-bottom">
-        <span>01 — 03 / YOUR SKIN RITUAL</span>
-        <span>SCROLL TO EXPLORE</span>
-      </div>
-
-    </section>
-
-
-    <!-- INTRO / MANIFESTO -->
-    <section class="manifesto section-padding" id="philosophy">
-
-      <div class="manifesto-top reveal">
-
-        <span class="eyebrow">01 / A DIFFERENT APPROACH</span>
-
-        <span class="manifesto-index">PERSONALIZED BY DESIGN</span>
-
-      </div>
-
-      <div class="manifesto-grid">
-
-        <div class="manifesto-heading reveal">
-          <h2>
-            Your skin is<br>
-            <em>not</em> one size fits all.
-          </h2>
-        </div>
-
-        <div class="manifesto-copy reveal">
-
-          <p class="large-copy">
-            Good skincare begins with understanding. Not trends. Not assumptions. Just your skin.
-          </p>
-
-          <p>
-            Your environment, your lifestyle and your biology are constantly changing. Your skincare should be able to change with you.
-          </p>
-
-          <a href="#products" class="text-link">
-            EXPLORE THE RITUAL <span>↗</span>
-          </a>
-
-        </div>
-
-      </div>
-
-      <div class="manifesto-bottom">
-        <span>MADE FOR YOUR SKIN</span>
-        <span>FORMULATED WITH INTENTION</span>
-      </div>
-
-    </section>
-
-
-    <!-- EDITORIAL STORY -->
-    <section class="story section-padding" id="story">
-
-      <div class="story-heading reveal">
-        <span class="eyebrow">02 / THE PROSE METHOD</span>
-
-        <h2>
-          A ritual.<br>
-          <em>Uniquely yours.</em>
-        </h2>
-      </div>
-
-      <div class="story-layout">
-
-        <!-- LEFT LARGE IMAGE -->
-        <div class="story-main reveal">
-
-          <div class="image-frame story-main-image">
-            <img
-              src="assets/images/image_1.jpg"
-              alt="Prose personalized skincare collection on natural linen"
-              loading="lazy">
-          </div>
-
-          <div class="image-caption">
-            <span>01 — THE COMPLETE RITUAL</span>
-            <span>THOUGHTFULLY FORMULATED</span>
-          </div>
-
-          <div class="story-main-copy">
-            <h3>Three essentials.<br>One personal formula.</h3>
-            <p>
-              A considered approach to daily skincare, built around what your skin actually needs.
-            </p>
-          </div>
-
-        </div>
-
-
-        <!-- RIGHT EDITORIAL COLUMN -->
-        <div class="story-side">
-
-          <div class="story-side-block reveal">
-
-            <div class="image-frame story-side-image">
-              <img
-                src="assets/images/image_2.jpg"
-                alt="Personalized skincare product detail"
-                loading="lazy">
-            </div>
-
-            <span class="eyebrow">01 / UNDERSTAND</span>
-
-            <h3>Start with your skin.</h3>
-
-            <p>
-              Every formula begins with a deeper understanding of your individual skin profile.
-            </p>
-
-          </div>
-
-
-          <div class="story-side-block story-side-second reveal">
-
-            <div class="image-frame story-side-image">
-              <img
-                src="assets/images/image_3.jpg"
-                alt="Minimal botanical skincare formulation"
-                loading="lazy">
-            </div>
-
-            <span class="eyebrow">02 / FORMULATE</span>
-
-            <h3>Made with intention.</h3>
-
-            <p>
-              A personalized approach to ingredients, textures and everyday performance.
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="story-footer-line">
-        <span>INDIVIDUALITY IS THE FORMULA</span>
-        <span>PROSE / SKINCARE</span>
-      </div>
-
-    </section>
-
-
-    <!-- PRODUCTS -->
-    <section class="products section-padding" id="products">
-
-      <div class="products-heading reveal">
-
-        <div>
-          <span class="eyebrow">03 / THE THREE-STEP RITUAL</span>
-          <h2>Meet your <em>essentials.</em></h2>
-        </div>
-
-        <p>
-          Three considered steps.<br>
-          One personalized skincare routine.
-        </p>
-
-      </div>
-
-
-      <div class="product-grid">
-
-        <!-- PRODUCT 01 -->
-        <article class="product-card reveal">
-
-          <div class="product-image-wrap">
-
-            <span class="product-number">01</span>
-
-            <div class="product-image">
-              <img
-                src="assets/images/image_1.jpg"
-                alt="Custom cleanser skincare bottle"
-                loading="lazy">
-            </div>
-
-            <span class="product-category">DAILY CLEANSING</span>
-
-          </div>
-
-          <div class="product-info">
-
-            <div class="product-title-row">
-              <h3>Custom Cleanser</h3>
-              <span>01 / 03</span>
-            </div>
-
-            <p>
-              A tailored daily wash for a fresh, balanced base. Formulated without stripping your natural lipid barrier.
-            </p>
-
-            <a href="#quiz" class="button button-outline">
-              take the quiz
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- PRODUCT 02 -->
-        <article class="product-card reveal">
-
-          <div class="product-image-wrap">
-
-            <span class="product-number">02</span>
-
-            <div class="product-image">
-              <img
-                src="assets/images/image_4.jpg"
-                alt="Custom serum dropper and skincare formula"
-                loading="lazy">
-            </div>
-
-            <span class="product-category">TARGETED TREATMENT</span>
-
-          </div>
-
-          <div class="product-info">
-
-            <div class="product-title-row">
-              <h3>Custom Serum</h3>
-              <span>02 / 03</span>
-            </div>
-
-            <p>
-              A potent, highly targeted booster for specific skin needs—calibrated to your local climate, stress levels, and biology.
-            </p>
-
-            <a href="#quiz" class="button button-outline">
-              take the quiz
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- PRODUCT 03 -->
-        <article class="product-card reveal">
-
-          <div class="product-image-wrap">
-
-            <span class="product-number">03</span>
-
-            <div class="product-image">
-              <img
-                src="assets/images/image_2.jpg"
-                alt="Custom moisturizer skincare cream"
-                loading="lazy">
-            </div>
-
-            <span class="product-category">DAILY HYDRATION</span>
-
-          </div>
-
-          <div class="product-info">
-
-            <div class="product-title-row">
-              <h3>Custom Moisturizer</h3>
-              <span>03 / 03</span>
-            </div>
-
-            <p>
-              A deeply hydrating and barrier-supporting finish, custom-weighted for your skin’s exact moisture retention.
-            </p>
-
-            <a href="#quiz" class="button button-solid">
-              take the quiz
-            </a>
-
-          </div>
-
-        </article>
-
-      </div>
-
-
-      <div class="products-bottom">
-        <span>THREE STEPS / ONE PERSONALIZED ROUTINE</span>
-        <span>MADE TO ORDER</span>
-      </div>
-
-    </section>
-
-
-    <!-- EDITORIAL QUOTE -->
-    <section class="quote-section">
-
-      <div class="quote-image"></div>
-      <div class="quote-overlay"></div>
-
-      <div class="quote-content reveal">
-
-        <span class="eyebrow">THE PROSE PHILOSOPHY</span>
-
-        <h2>
-          "Skincare should<br>
-          understand <em>you.</em>"
-        </h2>
-
-        <span class="quote-caption">
-          LESS GUESSWORK. MORE UNDERSTANDING.
-        </span>
-
-      </div>
-
-    </section>
-
-
-    <!-- TEXTURE / FORMULA -->
-    <section class="texture section-padding">
-
-      <div class="texture-header reveal">
-
-        <span class="eyebrow">04 / THE DETAILS</span>
-
-        <h2>
-          The beauty<br>
-          is in the <em>details.</em>
-        </h2>
-
-      </div>
-
-
-      <div class="texture-grid">
-
-        <div class="texture-image reveal">
-          <img
-            src="assets/images/image_4.jpg"
-            alt="Close-up of skincare serum and cream texture"
-            loading="lazy">
-        </div>
-
-        <div class="texture-content reveal">
-
-          <span class="eyebrow">FORMULATED FOR INDIVIDUALITY</span>
-
-          <p class="texture-description">
-            Thoughtful formulations. Considered ingredients. A daily ritual that feels entirely your own.
-          </p>
-
-          <div class="formula-list">
-
-            <div class="formula-item">
-              <span>01</span>
-              <span>CUSTOM CLEANSER</span>
-              <span>01 / 03</span>
-            </div>
-
-            <div class="formula-item">
-              <span>02</span>
-              <span>CUSTOM SERUM</span>
-              <span>02 / 03</span>
-            </div>
-
-            <div class="formula-item">
-              <span>03</span>
-              <span>CUSTOM MOISTURIZER</span>
-              <span>03 / 03</span>
-            </div>
-
-          </div>
-
-          <span class="made-in">
-            MADE TO ORDER IN NEW YORK
-          </span>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- FINAL CTA -->
-    <section class="final-cta" id="quiz">
-
-      <span class="eyebrow">YOUR SKIN. YOUR FORMULA.</span>
-
-      <h2>
-        Begin with <em>you.</em>
-      </h2>
-
-      <p>
-        Discover a skincare ritual that starts with understanding your skin.
-      </p>
-
-      <a href="mailto:hello@prose.com?subject=Discover%20My%20Custom%20Skincare" class="button button-dark">
-        discover yours
-      </a>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <div class="footer-top">
-
-      <a href="#home" class="footer-logo">prose</a>
-
-      <div class="footer-nav">
-
-        <div>
-          <span class="footer-label">EXPLORE</span>
-          <a href="#philosophy">The quiz</a>
-          <a href="#story">Our story</a>
-          <a href="#products">Shop</a>
-        </div>
-
-        <div>
-          <span class="footer-label">CONNECT</span>
-          <a href="mailto:hello@prose.com">Contact</a>
-          <a href="#home">Instagram ↗</a>
-          <a href="#home">Journal</a>
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      <span>© 2026 PROSE. ALL RIGHTS RESERVED.</span>
-
-      <span>MADE FOR YOUR SKIN.</span>
-
-      <a href="#home">BACK TO TOP ↑</a>
-
-    </div>
-
-  </footer>
-
-
-  <script src="script.js"></script>
-
+      <a href="#shop">shop</a>
+      <a href="#top">ingredients</a>
+      <a href="#top">contact</a>
+    </nav>
+    <a class="btn" href="#quiz">discover yours</a>
+  </div>
+
+  <div class="footer-watermark" aria-hidden="true">prose</div>
+
+  <div class="wrap footer-bottom">
+    <span>© 2024 prose skincare</span>
+    <span>made to order in new york</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ----------------------------------------------------------
+     HERO DROPLETS (deterministic procedural scatter)
+     ---------------------------------------------------------- */
+  (function droplets(){
+    const g = document.getElementById('droplets');
+    if(!g) return;
+    let seed = 8123;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    let out = '';
+    for(let i = 0; i < 38; i++){
+      const x  = 90 + rnd() * 1420;
+      const y  = 40 + rnd() * 920;
+      const r  = 6 + rnd() * rnd() * 48;
+      const ry = r * (0.80 + rnd() * 0.34);
+      const rot = rnd() * 180;
+      out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')">'
+           +   '<ellipse rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="url(#dropG)"/>'
+           +   '<ellipse rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1"/>'
+           +   '<ellipse cx="' + (-r * 0.28).toFixed(1) + '" cy="' + (-ry * 0.32).toFixed(1) + '" rx="' + (r * 0.26).toFixed(1) + '" ry="' + (ry * 0.19).toFixed(1) + '" fill="rgba(255,255,255,.92)"/>'
+           + '</g>';
+    }
+    g.innerHTML = out;
+  })();
+
+  /* ----------------------------------------------------------
+     HEADER STATE
+     ---------------------------------------------------------- */
+  const header = document.getElementById('siteHeader');
+  function headerState(){
+    header.classList.toggle('is-scrolled', window.scrollY > 60);
+  }
+  headerState();
+
+  /* ----------------------------------------------------------
+     TYPEWRITER
+     ---------------------------------------------------------- */
+  function typewrite(el){
+    if(!el || el.dataset.typed === '1') return;
+    el.dataset.typed = '1';
+    const text = el.textContent.trim();
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+
+    const frag = document.createDocumentFragment();
+    let i = 0;
+    const words = text.split(' ');
+
+    words.forEach(function(word, wi){
+      const w = document.createElement('span');
+      w.className = 'word';
+      for(const ch of word){
+        const s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = ch;
+        s.style.setProperty('--i', i++);
+        w.appendChild(s);
+      }
+      frag.appendChild(w);
+      if(wi < words.length - 1) frag.appendChild(document.createTextNode(' '));
+    });
+
+    el.appendChild(frag);
+    requestAnimationFrame(function(){ el.classList.add('is-typed'); });
+  }
+
+  /* ----------------------------------------------------------
+     REVEAL OBSERVER
+     ---------------------------------------------------------- */
+  const revealables = document.querySelectorAll('.reveal, [data-typewriter]');
+
+  if('IntersectionObserver' in window && !reduceMotion){
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-visible');
+        if(el.hasAttribute('data-typewriter')) typewrite(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+
+    revealables.forEach(function(el){ io.observe(el); });
+  } else {
+    revealables.forEach(function(el){
+      el.classList.add('is-visible');
+      if(el.hasAttribute('data-typewriter')){
+        el.dataset.typed = '1';
+        el.classList.add('is-typed');
+      }
+    });
+  }
+
+  /* hero tagline types in on load */
+  const heroTagline = document.getElementById('heroTagline');
+  if(reduceMotion){
+    heroTagline.classList.add('is-typed');
+  } else {
+    setTimeout(function(){ typewrite(heroTagline); }, 520);
+  }
+
+  /* ----------------------------------------------------------
+     INERTIAL SMOOTH SCROLL (desktop / fine pointer only)
+     ---------------------------------------------------------- */
+  let smoothTarget  = window.scrollY;
+  let smoothCurrent = window.scrollY;
+  const smoothEnabled = !reduceMotion && finePointer;
+
+  function maxScroll(){
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  if(smoothEnabled){
+    window.addEventListener('wheel', function(e){
+      if(e.ctrlKey) return;
+      e.preventDefault();
+      smoothTarget = Math.max(0, Math.min(maxScroll(), smoothTarget + e.deltaY));
+    }, { passive: false });
+
+    window.addEventListener('scroll', function(){
+      if(Math.abs(window.scrollY - smoothCurrent) > 2){
+        smoothCurrent = smoothTarget = window.scrollY;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function(){
+      smoothCurrent = smoothTarget = window.scrollY;
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        const href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        const target = document.querySelector(href);
+        if(!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 62;
+        smoothTarget = Math.max(0, Math.min(maxScroll(), top));
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------
+     HERO PARALLAX + RAF LOOP
+     ---------------------------------------------------------- */
+  const heroMedia = document.getElementById('heroMedia');
+
+  function tick(){
+    if(smoothEnabled){
+      smoothCurrent += (smoothTarget - smoothCurrent) * 0.1;
+      if(Math.abs(smoothTarget - smoothCurrent) < 0.5) smoothCurrent = smoothTarget;
+      if(Math.abs(window.scrollY - smoothCurrent) > 0.5){
+        window.scrollTo(0, smoothCurrent);
+      }
+    }
+
+    if(heroMedia && !reduceMotion){
+      const y = window.scrollY;
+      if(y < window.innerHeight * 1.5){
+        heroMedia.style.transform = 'translate3d(0,' + (y * 0.26).toFixed(2) + 'px,0)';
+      }
+    }
+
+    headerState();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ----------------------------------------------------------
+     MOBILE MENU (minimal, intentional)
+     ---------------------------------------------------------- */
+  const burger = document.getElementById('burger');
+  if(burger){
+    burger.addEventListener('click', function(){
+      const open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      document.querySelector('.nav-left').classList.toggle('is-open', !open);
+    });
+  }
+
+})();
+</script>
 </body>
 </html>
