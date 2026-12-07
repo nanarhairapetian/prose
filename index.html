@@ -65,7 +65,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   margin-inline:auto;
   padding-inline:var(--gutter);
 }
-.sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ============================================================
    TYPE UTILITIES
@@ -197,7 +196,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   z-index:-2;
   will-change:transform;
 }
-.hero-media svg{width:100%;height:100%}
+.hero-media img,
+.hero-media svg{width:100%;height:100%;object-fit:cover}
 .hero-vignette{
   position:absolute;inset:0;z-index:-1;
   background:
@@ -316,7 +316,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   transform:scale(1.06);
   transition:transform 1.5s var(--ease);
 }
-.media-inner svg{width:100%;height:100%}
+.media-inner svg,
+.media-inner img{width:100%;height:100%;object-fit:cover;display:block}
 .reveal.is-visible .media-inner{transform:scale(1)}
 .media-tall{aspect-ratio:4/5}
 .media-sq{aspect-ratio:5/4}
@@ -372,8 +373,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .step:last-child{padding-right:0}
 .step + .step{border-left:1px solid var(--hair)}
 .step .media{aspect-ratio:1/1;margin-bottom:clamp(24px,2.6vw,36px)}
-.step .media-inner svg{transition:transform .7s var(--ease)}
-.step.is-visible:hover .media-inner svg{transform:scale(1.03)}
+.step .media-inner svg,
+.step .media-inner img{transition:transform .7s var(--ease)}
+.step.is-visible:hover .media-inner svg,
+.step.is-visible:hover .media-inner img{transform:scale(1.03)}
 
 .step-num{
   display:block;
@@ -415,7 +418,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   min-height:clamp(300px,44vw,560px);
 }
 .texture-media .media-inner{position:absolute;inset:0}
-.texture-media svg{width:100%;height:100%}
+.texture-media img,
+.texture-media svg{width:100%;height:100%;object-fit:cover}
 .texture-specs{
   padding:clamp(32px,4.5vw,74px);
   display:flex;
@@ -580,124 +584,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <body>
 
 <!-- ============================================================
-     SVG SPRITE — apothecary objects
-     ============================================================ -->
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1C2717"/>
-      <stop offset="14%" stop-color="#38492E"/>
-      <stop offset="34%" stop-color="#5C7750"/>
-      <stop offset="52%" stop-color="#41562F"/>
-      <stop offset="78%" stop-color="#26331F"/>
-      <stop offset="100%" stop-color="#141D10"/>
-    </linearGradient>
-    <linearGradient id="capG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#121A0F"/>
-      <stop offset="28%" stop-color="#3B4630"/>
-      <stop offset="58%" stop-color="#232D1D"/>
-      <stop offset="100%" stop-color="#0D130A"/>
-    </linearGradient>
-    <linearGradient id="labelG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F4F1EA"/>
-      <stop offset="100%" stop-color="#DFD8C9"/>
-    </linearGradient>
-    <linearGradient id="creamG" x1="0" y1="0" x2=".35" y2="1">
-      <stop offset="0%" stop-color="#FAF6EC"/>
-      <stop offset="52%" stop-color="#E7E0CF"/>
-      <stop offset="100%" stop-color="#CEC4AC"/>
-    </linearGradient>
-    <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#9AA091"/>
-      <stop offset="30%" stop-color="#E4E4DC"/>
-      <stop offset="55%" stop-color="#B4B8AC"/>
-      <stop offset="100%" stop-color="#7C8274"/>
-    </linearGradient>
-    <linearGradient id="liquidG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#C9A24E"/>
-      <stop offset="100%" stop-color="#8E6A25"/>
-    </linearGradient>
-    <radialGradient id="dropG" cx="34%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="rgba(255,255,255,.94)"/>
-      <stop offset="36%" stop-color="rgba(212,228,203,.42)"/>
-      <stop offset="100%" stop-color="rgba(20,32,16,.05)"/>
-    </radialGradient>
-
-    <pattern id="linenP" width="7" height="7" patternUnits="userSpaceOnUse">
-      <rect width="7" height="7" fill="#EAE5DC"/>
-      <path d="M0 0V7M0 0H7" stroke="rgba(30,30,28,.055)" stroke-width="1"/>
-    </pattern>
-    <pattern id="linenDarkP" width="7" height="7" patternUnits="userSpaceOnUse">
-      <rect width="7" height="7" fill="#DED8CB"/>
-      <path d="M0 0V7M0 0H7" stroke="rgba(30,30,28,.06)" stroke-width="1"/>
-    </pattern>
-
-    <filter id="shadowBlur"><feGaussianBlur stdDeviation="16"/></filter>
-    <filter id="softBlur"><feGaussianBlur stdDeviation="7"/></filter>
-
-    <!-- PUMP BOTTLE -->
-    <symbol id="b-pump" viewBox="0 0 200 420">
-      <rect x="34" y="132" width="132" height="266" rx="16" fill="url(#glassG)"/>
-      <rect x="47" y="152" width="11" height="222" rx="5.5" fill="rgba(255,255,255,.14)"/>
-      <rect x="150" y="152" width="7" height="220" rx="3.5" fill="rgba(0,0,0,.28)"/>
-      <rect x="84" y="104" width="32" height="34" fill="url(#glassG)"/>
-      <rect x="76" y="92" width="48" height="16" rx="2" fill="url(#capG)"/>
-      <rect x="93" y="52" width="14" height="44" fill="url(#capG)"/>
-      <rect x="58" y="34" width="84" height="24" rx="8" fill="url(#capG)"/>
-      <rect x="40" y="40" width="22" height="12" rx="4" fill="url(#capG)"/>
-      <rect x="52" y="196" width="96" height="120" rx="2" fill="url(#labelG)" opacity=".94"/>
-      <rect x="64" y="214" width="52" height="3" fill="rgba(30,30,28,.45)"/>
-      <rect x="64" y="226" width="34" height="3" fill="rgba(30,30,28,.22)"/>
-      <rect x="64" y="278" width="66" height="2" fill="rgba(30,30,28,.16)"/>
-      <rect x="64" y="288" width="46" height="2" fill="rgba(30,30,28,.16)"/>
-      <rect x="64" y="298" width="56" height="2" fill="rgba(30,30,28,.16)"/>
-    </symbol>
-
-    <!-- DROPPER BOTTLE -->
-    <symbol id="b-dropper" viewBox="0 0 200 420">
-      <rect x="54" y="166" width="92" height="232" rx="15" fill="url(#glassG)"/>
-      <rect x="65" y="184" width="9" height="192" rx="4.5" fill="rgba(255,255,255,.14)"/>
-      <rect x="130" y="184" width="6" height="190" rx="3" fill="rgba(0,0,0,.28)"/>
-      <rect x="82" y="140" width="36" height="32" fill="url(#glassG)"/>
-      <rect x="70" y="64" width="60" height="80" rx="6" fill="url(#capG)"/>
-      <g stroke="rgba(255,255,255,.10)" stroke-width="1.4">
-        <path d="M80 68V140M92 68V140M104 68V140M116 68V140M128 68V140"/>
-      </g>
-      <rect x="70" y="64" width="60" height="8" rx="3" fill="rgba(255,255,255,.10)"/>
-      <rect x="68" y="208" width="64" height="112" rx="2" fill="url(#labelG)" opacity=".94"/>
-      <rect x="78" y="224" width="34" height="3" fill="rgba(30,30,28,.45)"/>
-      <rect x="78" y="236" width="22" height="2.5" fill="rgba(30,30,28,.22)"/>
-      <rect x="78" y="284" width="44" height="2" fill="rgba(30,30,28,.16)"/>
-      <rect x="78" y="294" width="30" height="2" fill="rgba(30,30,28,.16)"/>
-    </symbol>
-
-    <!-- CLOSED JAR -->
-    <symbol id="b-jar" viewBox="0 0 320 220">
-      <rect x="34" y="82" width="252" height="122" rx="18" fill="url(#glassG)"/>
-      <rect x="48" y="98" width="14" height="92" rx="7" fill="rgba(255,255,255,.13)"/>
-      <rect x="26" y="52" width="268" height="36" rx="10" fill="url(#capG)"/>
-      <rect x="26" y="52" width="268" height="8" rx="4" fill="rgba(255,255,255,.09)"/>
-      <rect x="96" y="112" width="128" height="58" rx="2" fill="url(#labelG)" opacity=".93"/>
-      <rect x="110" y="126" width="52" height="3" fill="rgba(30,30,28,.45)"/>
-      <rect x="110" y="138" width="34" height="2.5" fill="rgba(30,30,28,.2)"/>
-      <rect x="110" y="152" width="66" height="2" fill="rgba(30,30,28,.14)"/>
-    </symbol>
-
-    <!-- OPEN JAR (cream visible) -->
-    <symbol id="b-jar-open" viewBox="0 0 320 220">
-      <rect x="34" y="88" width="252" height="118" rx="18" fill="url(#glassG)"/>
-      <ellipse cx="160" cy="94" rx="126" ry="26" fill="#1E2A19"/>
-      <ellipse cx="160" cy="92" rx="118" ry="22" fill="url(#creamG)"/>
-      <path d="M70 88c24-14 58-22 90-22s66 8 90 22" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-      <ellipse cx="120" cy="84" rx="30" ry="6" fill="rgba(255,255,255,.5)"/>
-      <ellipse cx="205" cy="98" rx="24" ry="5" fill="rgba(150,138,112,.22)"/>
-      <rect x="48" y="104" width="13" height="88" rx="6.5" fill="rgba(255,255,255,.13)"/>
-      <ellipse cx="160" cy="206" rx="126" ry="12" fill="rgba(0,0,0,.18)" opacity=".4"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- ============================================================
      HEADER
      ============================================================ -->
 <header class="site-header" id="siteHeader">
@@ -724,55 +610,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
      ============================================================ -->
 <section class="hero" id="top">
   <div class="hero-media" id="heroMedia" aria-hidden="true">
-    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="hSky" cx="46%" cy="34%" r="82%">
-          <stop offset="0%" stop-color="#4C6340"/>
-          <stop offset="42%" stop-color="#31422A"/>
-          <stop offset="100%" stop-color="#101A0E"/>
-        </radialGradient>
-        <linearGradient id="hLeaf1" x1="0%" y1="0%" x2="82%" y2="100%">
-          <stop offset="0%" stop-color="#5F7C4C"/>
-          <stop offset="48%" stop-color="#3B4F31"/>
-          <stop offset="100%" stop-color="#182314"/>
-        </linearGradient>
-        <linearGradient id="hLeaf2" x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stop-color="#445C38"/>
-          <stop offset="62%" stop-color="#293822"/>
-          <stop offset="100%" stop-color="#131C10"/>
-        </linearGradient>
-        <filter id="hSoft"><feGaussianBlur stdDeviation="30"/></filter>
-        <filter id="hSoft2"><feGaussianBlur stdDeviation="11"/></filter>
-      </defs>
-
-      <rect width="1600" height="1000" fill="url(#hSky)"/>
-
-      <g filter="url(#hSoft)" opacity=".85">
-        <path d="M-200,820C120,520 420,700 700,540C980,380 1240,520 1800,300L1800,1200L-200,1200Z" fill="#1A2517"/>
-      </g>
-      <g filter="url(#hSoft2)" opacity=".7">
-        <path d="M-200,-200C220,-40 340,320 120,660C-60,930 -260,860 -320,700Z" fill="#15200F"/>
-      </g>
-
-      <!-- main leaf -->
-      <path d="M760,-200C1120,60 1400,380 1260,760C1140,1080 640,1180 360,980C60,770 60,380 300,120C460,-55 620,-200 760,-200Z" fill="url(#hLeaf1)"/>
-      <path d="M-60,780C240,700 520,860 700,1120L-60,1120Z" fill="url(#hLeaf2)" opacity=".92"/>
-
-      <!-- veins -->
-      <g fill="none" stroke="rgba(206,226,186,.15)" stroke-linecap="round">
-        <path d="M800,-160C790,180 740,520 600,1010" stroke-width="9"/>
-        <path d="M796,20C920,60 1060,150 1160,290" stroke-width="4"/>
-        <path d="M786,180C900,230 1020,330 1100,470" stroke-width="4"/>
-        <path d="M770,350C860,410 950,520 1010,650" stroke-width="3.5"/>
-        <path d="M744,520C810,590 870,690 900,790" stroke-width="3"/>
-        <path d="M792,60C700,120 600,230 540,360" stroke-width="4"/>
-        <path d="M778,240C680,300 580,410 520,540" stroke-width="3.5"/>
-        <path d="M752,430C660,500 580,610 540,720" stroke-width="3"/>
-      </g>
-
-      <!-- droplets injected by JS -->
-      <g id="droplets"></g>
-    </svg>
+    <img src="images/hero-leaf.jpg"
+         alt=""
+         width="1600" height="1000"
+         fetchpriority="high"
+         decoding="async">
   </div>
 
   <div class="hero-vignette" aria-hidden="true"></div>
@@ -825,15 +667,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="bento-left">
     <figure class="media media-tall reveal">
       <div class="media-inner">
-        <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The three olive-green Prose bottles resting on textured linen">
-          <rect width="800" height="1000" fill="url(#linenP)"/>
-          <rect width="800" height="1000" fill="url(#linenP)" opacity=".8"/>
-          <ellipse cx="400" cy="880" rx="330" ry="34" fill="rgba(30,30,28,.16)" filter="url(#shadowBlur)"/>
-          <use href="#b-pump" x="110" y="368" width="220" height="462"/>
-          <use href="#b-dropper" x="330" y="410" width="200" height="420"/>
-          <use href="#b-jar" x="520" y="690" width="240" height="165"/>
-          <rect x="0" y="0" width="800" height="1000" fill="url(#linenDarkP)" opacity=".25"/>
-        </svg>
+        <img src="images/trio-linen.jpg"
+             alt="The three olive-green Prose bottles resting on textured linen"
+             width="800" height="1000" loading="lazy" decoding="async">
       </div>
     </figure>
     <figcaption class="caption">01 — the three-step regimen, blended to order</figcaption>
@@ -849,44 +685,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <figure class="media media-sq reveal">
       <div class="media-inner">
-        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Overhead flat lay of Prose bottles on stone">
-          <rect width="800" height="640" fill="url(#linenDarkP)"/>
-          <g transform="rotate(-90 250 320)">
-            <use href="#b-dropper" x="150" y="110" width="200" height="420"/>
-          </g>
-          <g transform="rotate(-90 570 300)">
-            <use href="#b-pump" x="460" y="90" width="220" height="462"/>
-          </g>
-          <ellipse cx="250" cy="322" rx="180" ry="60" fill="rgba(30,30,28,.10)" filter="url(#shadowBlur)"/>
-          <ellipse cx="570" cy="302" rx="200" ry="64" fill="rgba(30,30,28,.10)" filter="url(#shadowBlur)"/>
-        </svg>
+        <img src="images/flatlay-overhead.jpg"
+             alt="Overhead flat lay of Prose bottles on stone"
+             width="800" height="640" loading="lazy" decoding="async">
       </div>
     </figure>
 
     <figure class="media media-sq reveal">
       <div class="media-inner">
-        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Macro detail of the glass dropper and pipette">
-          <rect width="800" height="640" fill="#E2DCCC"/>
-          <rect width="800" height="640" fill="url(#linenP)" opacity=".55"/>
-          <ellipse cx="400" cy="560" rx="300" ry="52" fill="rgba(30,30,28,.14)" filter="url(#shadowBlur)"/>
-          <!-- pipette -->
-          <g transform="rotate(-16 400 340)">
-            <rect x="372" y="60" width="56" height="120" rx="12" fill="url(#metalG)"/>
-            <rect x="384" y="170" width="32" height="200" rx="6" fill="rgba(244,241,234,.55)" stroke="rgba(30,30,28,.16)"/>
-            <path d="M384 250h32v110l-16 42-16-42z" fill="url(#liquidG)" opacity=".85"/>
-            <rect x="388" y="178" width="7" height="150" rx="3.5" fill="rgba(255,255,255,.6)"/>
-          </g>
-          <!-- droplets -->
-          <g>
-            <ellipse cx="600" cy="470" rx="30" ry="26" fill="url(#dropG)"/>
-            <ellipse cx="600" cy="470" rx="30" ry="26" fill="none" stroke="rgba(255,255,255,.5)"/>
-            <ellipse cx="590" cy="460" rx="8" ry="6" fill="rgba(255,255,255,.9)"/>
-            <ellipse cx="180" cy="520" rx="22" ry="19" fill="url(#dropG)"/>
-            <ellipse cx="188" cy="512" rx="6" ry="4.5" fill="rgba(255,255,255,.9)"/>
-            <ellipse cx="520" cy="150" rx="15" ry="13" fill="url(#dropG)"/>
-            <ellipse cx="248" cy="170" rx="18" ry="16" fill="url(#dropG)"/>
-          </g>
-        </svg>
+        <img src="images/dropper-pipette.jpg"
+             alt="Macro detail of the glass dropper and pipette"
+             width="800" height="640" loading="lazy" decoding="async">
       </div>
     </figure>
 
@@ -909,11 +718,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <article class="step reveal">
         <figure class="media">
           <div class="media-inner">
-            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Cleanser pump bottle">
-              <rect width="800" height="800" fill="url(#linenP)"/>
-              <ellipse cx="400" cy="720" rx="230" ry="26" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
-              <use href="#b-pump" x="270" y="230" width="260" height="546"/>
-            </svg>
+            <img src="images/cleanser-studio.jpg"
+                 alt="Custom Cleanser pump bottle"
+                 width="800" height="800" loading="lazy" decoding="async">
           </div>
         </figure>
         <span class="step-num" data-typewriter>01</span>
@@ -926,11 +733,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <article class="step reveal">
         <figure class="media">
           <div class="media-inner">
-            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Serum dropper bottle">
-              <rect width="800" height="800" fill="url(#linenDarkP)"/>
-              <ellipse cx="400" cy="720" rx="200" ry="24" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
-              <use href="#b-dropper" x="300" y="250" width="220" height="462"/>
-            </svg>
+            <img src="images/serum-studio.jpg"
+                 alt="Custom Serum dropper bottle with open pipette"
+                 width="800" height="800" loading="lazy" decoding="async">
           </div>
         </figure>
         <span class="step-num" data-typewriter>02</span>
@@ -943,11 +748,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <article class="step reveal">
         <figure class="media">
           <div class="media-inner">
-            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Moisturizer open jar with whipped cream texture">
-              <rect width="800" height="800" fill="url(#linenP)"/>
-              <ellipse cx="400" cy="700" rx="270" ry="26" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
-              <use href="#b-jar-open" x="180" y="380" width="440" height="302"/>
-            </svg>
+            <img src="images/moisturizer-jar.jpg"
+                 alt="Custom Moisturizer open jar revealing whipped cream texture"
+                 width="800" height="800" loading="lazy" decoding="async">
           </div>
         </figure>
         <span class="step-num" data-typewriter>03</span>
@@ -966,17 +769,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="texture">
   <div class="texture-media">
     <div class="media-inner">
-      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Macro of the open jar revealing whipped cream texture">
-        <rect width="1000" height="620" fill="#DDD6C7"/>
-        <rect width="1000" height="620" fill="url(#linenP)" opacity=".5"/>
-        <ellipse cx="500" cy="330" rx="420" ry="230" fill="#1E2A19" opacity=".92"/>
-        <ellipse cx="500" cy="316" rx="392" ry="204" fill="url(#creamG)"/>
-        <path d="M180 300c70-70 190-116 320-116s250 46 320 116" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="4"/>
-        <ellipse cx="360" cy="270" rx="96" ry="26" fill="rgba(255,255,255,.55)"/>
-        <ellipse cx="620" cy="350" rx="110" ry="22" fill="rgba(150,138,112,.18)"/>
-        <ellipse cx="500" cy="420" rx="150" ry="26" fill="rgba(150,138,112,.14)"/>
-        <ellipse cx="500" cy="330" rx="420" ry="230" fill="none" stroke="rgba(30,30,28,.22)" stroke-width="2"/>
-      </svg>
+      <img src="images/cream-macro.jpg"
+           alt="Macro of the open jar revealing whipped cream texture"
+           width="1000" height="620" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -1024,30 +819,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  /* ----------------------------------------------------------
-     HERO DROPLETS (deterministic procedural scatter)
-     ---------------------------------------------------------- */
-  (function droplets(){
-    const g = document.getElementById('droplets');
-    if(!g) return;
-    let seed = 8123;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    let out = '';
-    for(let i = 0; i < 38; i++){
-      const x  = 90 + rnd() * 1420;
-      const y  = 40 + rnd() * 920;
-      const r  = 6 + rnd() * rnd() * 48;
-      const ry = r * (0.80 + rnd() * 0.34);
-      const rot = rnd() * 180;
-      out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')">'
-           +   '<ellipse rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="url(#dropG)"/>'
-           +   '<ellipse rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1"/>'
-           +   '<ellipse cx="' + (-r * 0.28).toFixed(1) + '" cy="' + (-ry * 0.32).toFixed(1) + '" rx="' + (r * 0.26).toFixed(1) + '" ry="' + (ry * 0.19).toFixed(1) + '" fill="rgba(255,255,255,.92)"/>'
-           + '</g>';
-    }
-    g.innerHTML = out;
-  })();
 
   /* ----------------------------------------------------------
      HEADER STATE
