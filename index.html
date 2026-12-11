@@ -216,7 +216,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   z-index:-2;
   will-change:transform;
 }
-.hero-media svg{width:100%;height:100%}
+.hero-media svg,
+.hero-media img{width:100%;height:100%;object-fit:cover}
 .hero-vignette{
   position:absolute;inset:0;z-index:-1;
   background:
@@ -335,7 +336,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   transform:scale(1.06);
   transition:transform 1.5s var(--ease);
 }
-.media-inner svg{width:100%;height:100%}
+.media-inner svg,
+.media-inner img{width:100%;height:100%;object-fit:cover;display:block}
 .reveal.is-visible .media-inner{transform:scale(1)}
 .media-tall{aspect-ratio:4/5}
 .media-sq{aspect-ratio:5/4}
@@ -391,8 +393,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .step:last-child{padding-right:0}
 .step + .step{border-left:1px solid var(--hair)}
 .step .media{aspect-ratio:1/1;margin-bottom:clamp(24px,2.6vw,36px)}
-.step .media-inner svg{transition:transform .7s var(--ease)}
-.step.is-visible:hover .media-inner svg{transform:scale(1.03)}
+.step .media-inner svg,
+.step .media-inner img{transition:transform .7s var(--ease)}
+.step.is-visible:hover .media-inner svg,
+.step.is-visible:hover .media-inner img{transform:scale(1.03)}
 
 .step-num{
   display:block;
@@ -434,7 +438,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   min-height:clamp(300px,44vw,560px);
 }
 .texture-media .media-inner{position:absolute;inset:0}
-.texture-media svg{width:100%;height:100%}
+.texture-media img,
+.texture-media svg{width:100%;height:100%;object-fit:cover}
 .texture-specs{
   padding:clamp(32px,4.5vw,74px);
   display:flex;
@@ -903,7 +908,7 @@ html.quiz-open body{overflow:hidden}
 <body>
 
 <!-- ============================================================
-     SVG SPRITE — apothecary objects
+     SVG SPRITE — apothecary objects (Used by the Quiz Result)
      ============================================================ -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
@@ -994,18 +999,6 @@ html.quiz-open body{overflow:hidden}
       <rect x="78" y="294" width="30" height="2" fill="rgba(30,30,28,.16)"/>
     </symbol>
 
-    <!-- CLOSED JAR -->
-    <symbol id="b-jar" viewBox="0 0 320 220">
-      <rect x="34" y="82" width="252" height="122" rx="18" fill="url(#glassG)"/>
-      <rect x="48" y="98" width="14" height="92" rx="7" fill="rgba(255,255,255,.13)"/>
-      <rect x="26" y="52" width="268" height="36" rx="10" fill="url(#capG)"/>
-      <rect x="26" y="52" width="268" height="8" rx="4" fill="rgba(255,255,255,.09)"/>
-      <rect x="96" y="112" width="128" height="58" rx="2" fill="url(#labelG)" opacity=".93"/>
-      <rect x="110" y="126" width="52" height="3" fill="rgba(30,30,28,.45)"/>
-      <rect x="110" y="138" width="34" height="2.5" fill="rgba(30,30,28,.2)"/>
-      <rect x="110" y="152" width="66" height="2" fill="rgba(30,30,28,.14)"/>
-    </symbol>
-
     <!-- OPEN JAR (cream visible) -->
     <symbol id="b-jar-open" viewBox="0 0 320 220">
       <rect x="34" y="88" width="252" height="118" rx="18" fill="url(#glassG)"/>
@@ -1047,55 +1040,8 @@ html.quiz-open body{overflow:hidden}
      ============================================================ -->
 <section class="hero" id="top">
   <div class="hero-media" id="heroMedia" aria-hidden="true">
-    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="hSky" cx="46%" cy="34%" r="82%">
-          <stop offset="0%" stop-color="#4C6340"/>
-          <stop offset="42%" stop-color="#31422A"/>
-          <stop offset="100%" stop-color="#101A0E"/>
-        </radialGradient>
-        <linearGradient id="hLeaf1" x1="0%" y1="0%" x2="82%" y2="100%">
-          <stop offset="0%" stop-color="#5F7C4C"/>
-          <stop offset="48%" stop-color="#3B4F31"/>
-          <stop offset="100%" stop-color="#182314"/>
-        </linearGradient>
-        <linearGradient id="hLeaf2" x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stop-color="#445C38"/>
-          <stop offset="62%" stop-color="#293822"/>
-          <stop offset="100%" stop-color="#131C10"/>
-        </linearGradient>
-        <filter id="hSoft"><feGaussianBlur stdDeviation="30"/></filter>
-        <filter id="hSoft2"><feGaussianBlur stdDeviation="11"/></filter>
-      </defs>
-
-      <rect width="1600" height="1000" fill="url(#hSky)"/>
-
-      <g filter="url(#hSoft)" opacity=".85">
-        <path d="M-200,820C120,520 420,700 700,540C980,380 1240,520 1800,300L1800,1200L-200,1200Z" fill="#1A2517"/>
-      </g>
-      <g filter="url(#hSoft2)" opacity=".7">
-        <path d="M-200,-200C220,-40 340,320 120,660C-60,930 -260,860 -320,700Z" fill="#15200F"/>
-      </g>
-
-      <!-- main leaf -->
-      <path d="M760,-200C1120,60 1400,380 1260,760C1140,1080 640,1180 360,980C60,770 60,380 300,120C460,-55 620,-200 760,-200Z" fill="url(#hLeaf1)"/>
-      <path d="M-60,780C240,700 520,860 700,1120L-60,1120Z" fill="url(#hLeaf2)" opacity=".92"/>
-
-      <!-- veins -->
-      <g fill="none" stroke="rgba(206,226,186,.15)" stroke-linecap="round">
-        <path d="M800,-160C790,180 740,520 600,1010" stroke-width="9"/>
-        <path d="M796,20C920,60 1060,150 1160,290" stroke-width="4"/>
-        <path d="M786,180C900,230 1020,330 1100,470" stroke-width="4"/>
-        <path d="M770,350C860,410 950,520 1010,650" stroke-width="3.5"/>
-        <path d="M744,520C810,590 870,690 900,790" stroke-width="3"/>
-        <path d="M792,60C700,120 600,230 540,360" stroke-width="4"/>
-        <path d="M778,240C680,300 580,410 520,540" stroke-width="3.5"/>
-        <path d="M752,430C660,500 580,610 540,720" stroke-width="3"/>
-      </g>
-
-      <!-- droplets injected by JS -->
-      <g id="droplets"></g>
-    </svg>
+    <!-- YOUR PHOTO -->
+    <img src="assets/hero-leaf.jpg" alt="">
   </div>
 
   <div class="hero-vignette" aria-hidden="true"></div>
@@ -1148,15 +1094,8 @@ html.quiz-open body{overflow:hidden}
   <div class="bento-left">
     <figure class="media media-tall reveal">
       <div class="media-inner">
-        <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The three olive-green Prose bottles resting on textured linen">
-          <rect width="800" height="1000" fill="url(#linenP)"/>
-          <rect width="800" height="1000" fill="url(#linenP)" opacity=".8"/>
-          <ellipse cx="400" cy="880" rx="330" ry="34" fill="rgba(30,30,28,.16)" filter="url(#shadowBlur)"/>
-          <use href="#b-pump" x="110" y="368" width="220" height="462"/>
-          <use href="#b-dropper" x="330" y="410" width="200" height="420"/>
-          <use href="#b-jar" x="520" y="690" width="240" height="165"/>
-          <rect x="0" y="0" width="800" height="1000" fill="url(#linenDarkP)" opacity=".25"/>
-        </svg>
+        <!-- YOUR PHOTO -->
+        <img src="assets/trio-linen.jpg" alt="The three olive-green Prose bottles resting on textured linen">
       </div>
     </figure>
     <figcaption class="caption">01 — the three-step regimen, blended to order</figcaption>
@@ -1172,44 +1111,15 @@ html.quiz-open body{overflow:hidden}
 
     <figure class="media media-sq reveal">
       <div class="media-inner">
-        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Overhead flat lay of Prose bottles on stone">
-          <rect width="800" height="640" fill="url(#linenDarkP)"/>
-          <g transform="rotate(-90 250 320)">
-            <use href="#b-dropper" x="150" y="110" width="200" height="420"/>
-          </g>
-          <g transform="rotate(-90 570 300)">
-            <use href="#b-pump" x="460" y="90" width="220" height="462"/>
-          </g>
-          <ellipse cx="250" cy="322" rx="180" ry="60" fill="rgba(30,30,28,.10)" filter="url(#shadowBlur)"/>
-          <ellipse cx="570" cy="302" rx="200" ry="64" fill="rgba(30,30,28,.10)" filter="url(#shadowBlur)"/>
-        </svg>
+        <!-- YOUR PHOTO -->
+        <img src="assets/flatlay-overhead.jpg" alt="Overhead flat lay of Prose bottles on stone">
       </div>
     </figure>
 
     <figure class="media media-sq reveal">
       <div class="media-inner">
-        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Macro detail of the glass dropper and pipette">
-          <rect width="800" height="640" fill="#E2DCCC"/>
-          <rect width="800" height="640" fill="url(#linenP)" opacity=".55"/>
-          <ellipse cx="400" cy="560" rx="300" ry="52" fill="rgba(30,30,28,.14)" filter="url(#shadowBlur)"/>
-          <!-- pipette -->
-          <g transform="rotate(-16 400 340)">
-            <rect x="372" y="60" width="56" height="120" rx="12" fill="url(#metalG)"/>
-            <rect x="384" y="170" width="32" height="200" rx="6" fill="rgba(244,241,234,.55)" stroke="rgba(30,30,28,.16)"/>
-            <path d="M384 250h32v110l-16 42-16-42z" fill="url(#liquidG)" opacity=".85"/>
-            <rect x="388" y="178" width="7" height="150" rx="3.5" fill="rgba(255,255,255,.6)"/>
-          </g>
-          <!-- droplets -->
-          <g>
-            <ellipse cx="600" cy="470" rx="30" ry="26" fill="url(#dropG)"/>
-            <ellipse cx="600" cy="470" rx="30" ry="26" fill="none" stroke="rgba(255,255,255,.5)"/>
-            <ellipse cx="590" cy="460" rx="8" ry="6" fill="rgba(255,255,255,.9)"/>
-            <ellipse cx="180" cy="520" rx="22" ry="19" fill="url(#dropG)"/>
-            <ellipse cx="188" cy="512" rx="6" ry="4.5" fill="rgba(255,255,255,.9)"/>
-            <ellipse cx="520" cy="150" rx="15" ry="13" fill="url(#dropG)"/>
-            <ellipse cx="248" cy="170" rx="18" ry="16" fill="url(#dropG)"/>
-          </g>
-        </svg>
+        <!-- YOUR PHOTO -->
+        <img src="assets/dropper-pipette.jpg" alt="Macro detail of the glass dropper and pipette">
       </div>
     </figure>
 
@@ -1232,11 +1142,8 @@ html.quiz-open body{overflow:hidden}
       <article class="step reveal">
         <figure class="media">
           <div class="media-inner">
-            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Cleanser pump bottle">
-              <rect width="800" height="800" fill="url(#linenP)"/>
-              <ellipse cx="400" cy="720" rx="230" ry="26" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
-              <use href="#b-pump" x="270" y="230" width="260" height="546"/>
-            </svg>
+            <!-- YOUR PHOTO -->
+            <img src="assets/cleanser-studio.jpg" alt="Custom Cleanser pump bottle">
           </div>
         </figure>
         <span class="step-num" data-typewriter>01</span>
@@ -1249,11 +1156,8 @@ html.quiz-open body{overflow:hidden}
       <article class="step reveal">
         <figure class="media">
           <div class="media-inner">
-            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Serum dropper bottle">
-              <rect width="800" height="800" fill="url(#linenDarkP)"/>
-              <ellipse cx="400" cy="720" rx="200" ry="24" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
-              <use href="#b-dropper" x="300" y="250" width="220" height="462"/>
-            </svg>
+            <!-- YOUR PHOTO -->
+            <img src="assets/serum-studio.jpg" alt="Custom Serum dropper bottle">
           </div>
         </figure>
         <span class="step-num" data-typewriter>02</span>
@@ -1266,11 +1170,8 @@ html.quiz-open body{overflow:hidden}
       <article class="step reveal">
         <figure class="media">
           <div class="media-inner">
-            <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Custom Moisturizer open jar with whipped cream texture">
-              <rect width="800" height="800" fill="url(#linenP)"/>
-              <ellipse cx="400" cy="700" rx="270" ry="26" fill="rgba(30,30,28,.15)" filter="url(#shadowBlur)"/>
-              <use href="#b-jar-open" x="180" y="380" width="440" height="302"/>
-            </svg>
+            <!-- YOUR PHOTO -->
+            <img src="assets/moisturizer-jar.jpg" alt="Custom Moisturizer open jar with whipped cream texture">
           </div>
         </figure>
         <span class="step-num" data-typewriter>03</span>
@@ -1289,17 +1190,8 @@ html.quiz-open body{overflow:hidden}
 <section class="texture">
   <div class="texture-media">
     <div class="media-inner">
-      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Macro of the open jar revealing whipped cream texture">
-        <rect width="1000" height="620" fill="#DDD6C7"/>
-        <rect width="1000" height="620" fill="url(#linenP)" opacity=".5"/>
-        <ellipse cx="500" cy="330" rx="420" ry="230" fill="#1E2A19" opacity=".92"/>
-        <ellipse cx="500" cy="316" rx="392" ry="204" fill="url(#creamG)"/>
-        <path d="M180 300c70-70 190-116 320-116s250 46 320 116" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="4"/>
-        <ellipse cx="360" cy="270" rx="96" ry="26" fill="rgba(255,255,255,.55)"/>
-        <ellipse cx="620" cy="350" rx="110" ry="22" fill="rgba(150,138,112,.18)"/>
-        <ellipse cx="500" cy="420" rx="150" ry="26" fill="rgba(150,138,112,.14)"/>
-        <ellipse cx="500" cy="330" rx="420" ry="230" fill="none" stroke="rgba(30,30,28,.22)" stroke-width="2"/>
-      </svg>
+      <!-- YOUR PHOTO -->
+      <img src="assets/cream-macro.jpg" alt="Macro of the open jar revealing whipped cream texture">
     </div>
   </div>
 
@@ -1367,30 +1259,6 @@ html.quiz-open body{overflow:hidden}
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let quizOpen = false;
-
-  /* ----------------------------------------------------------
-     HERO DROPLETS (deterministic procedural scatter)
-     ---------------------------------------------------------- */
-  (function droplets(){
-    const g = document.getElementById('droplets');
-    if(!g) return;
-    let seed = 8123;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    let out = '';
-    for(let i = 0; i < 38; i++){
-      const x  = 90 + rnd() * 1420;
-      const y  = 40 + rnd() * 920;
-      const r  = 6 + rnd() * rnd() * 48;
-      const ry = r * (0.80 + rnd() * 0.34);
-      const rot = rnd() * 180;
-      out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')">'
-           +   '<ellipse rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="url(#dropG)"/>'
-           +   '<ellipse rx="' + r.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1"/>'
-           +   '<ellipse cx="' + (-r * 0.28).toFixed(1) + '" cy="' + (-ry * 0.32).toFixed(1) + '" rx="' + (r * 0.26).toFixed(1) + '" ry="' + (ry * 0.19).toFixed(1) + '" fill="rgba(255,255,255,.92)"/>'
-           + '</g>';
-    }
-    g.innerHTML = out;
-  })();
 
   /* ----------------------------------------------------------
      HEADER STATE
@@ -1498,117 +1366,42 @@ html.quiz-open body{overflow:hidden}
   }
 
   /* ----------------------------------------------------------
-     QUIZ
+     QUIZ LOGIC
      ---------------------------------------------------------- */
   const PRODUCTS = {
-    cleanser: {
-      id: 'cleanser',
-      name: 'Custom Cleanser',
-      price: 38,
-      symbol: '#b-pump',
-      viewBox: '0 0 200 420',
-      jar: false
-    },
-    serum: {
-      id: 'serum',
-      name: 'Custom Serum',
-      price: 64,
-      symbol: '#b-dropper',
-      viewBox: '0 0 200 420',
-      jar: false
-    },
-    moisturizer: {
-      id: 'moisturizer',
-      name: 'Custom Moisturizer',
-      price: 54,
-      symbol: '#b-jar-open',
-      viewBox: '0 0 320 220',
-      jar: true
-    }
+    cleanser: { id: 'cleanser', name: 'Custom Cleanser', price: 38, symbol: '#b-pump', viewBox: '0 0 200 420', jar: false },
+    serum: { id: 'serum', name: 'Custom Serum', price: 64, symbol: '#b-dropper', viewBox: '0 0 200 420', jar: false },
+    moisturizer: { id: 'moisturizer', name: 'Custom Moisturizer', price: 54, symbol: '#b-jar-open', viewBox: '0 0 320 220', jar: true }
   };
 
   const PROFILES = {
     dry: {
-      key: 'dry',
-      label: 'Formulated for Dry Skin',
+      key: 'dry', label: 'Formulated for Dry Skin',
       why: 'Tight by midday, dry air, and a wish for dew. Your barrier is spending water faster than it stores it, so this formula is weighted toward comfort and lasting moisture.',
-      benefit: {
-        cleanser: 'A cushioned wash that lifts the day without taking the lipids your barrier still needs.',
-        serum: 'Three weights of hydration, held in the skin instead of left to evaporate.',
-        moisturizer: 'A hand-whipped seal that keeps a plump finish through dry indoor air.'
-      },
-      ingredients: {
-        cleanser: ['Glycerin', 'Squalane', 'Oat lipids'],
-        serum: ['Hyaluronic acid', 'Panthenol', 'Beta-glucan'],
-        moisturizer: ['Ceramide complex', 'Shea butter', 'Cholesterol']
-      }
+      benefit: { cleanser: 'A cushioned wash that lifts the day without taking the lipids your barrier still needs.', serum: 'Three weights of hydration, held in the skin instead of left to evaporate.', moisturizer: 'A hand-whipped seal that keeps a plump finish through dry indoor air.' },
+      ingredients: { cleanser: ['Glycerin', 'Squalane', 'Oat lipids'], serum: ['Hyaluronic acid', 'Panthenol', 'Beta-glucan'], moisturizer: ['Ceramide complex', 'Shea butter', 'Cholesterol'] }
     },
     balancing: {
-      key: 'balancing',
-      label: 'Formulated for Combination / Balancing Skin',
+      key: 'balancing', label: 'Formulated for Combination / Balancing Skin',
       why: 'Shine through the T-zone, humid or polluted air, and a wish for clarity. Oil here needs direction, not a harsh strip — so the formula stays light where you shine and comfortable everywhere else.',
-      benefit: {
-        cleanser: 'A fresh base that clears congestion and leaves the cheek barrier intact.',
-        serum: 'Targets the look of pores and midday shine without drying the rest of the face.',
-        moisturizer: 'Light enough for the T-zone, enough to keep the rest of the face comfortable.'
-      },
-      ingredients: {
-        cleanser: ['Niacinamide', 'Zinc', 'Amino surfactants'],
-        serum: ['Niacinamide', 'Zinc PCA', 'Green tea'],
-        moisturizer: ['Gel-cream base', 'Niacinamide', 'Rice ferment']
-      }
+      benefit: { cleanser: 'A fresh base that clears congestion and leaves the cheek barrier intact.', serum: 'Targets the look of pores and midday shine without drying the rest of the face.', moisturizer: 'Light enough for the T-zone, enough to keep the rest of the face comfortable.' },
+      ingredients: { cleanser: ['Niacinamide', 'Zinc', 'Amino surfactants'], serum: ['Niacinamide', 'Zinc PCA', 'Green tea'], moisturizer: ['Gel-cream base', 'Niacinamide', 'Rice ferment'] }
     },
     sensitive: {
-      key: 'sensitive',
-      label: 'Formulated for Sensitive Skin',
+      key: 'sensitive', label: 'Formulated for Sensitive Skin',
       why: 'Flushing, shifting temperatures, and a wish for calm. This barrier wants fewer variables, so the formula leads with comfort and leaves the loud actives out.',
-      benefit: {
-        cleanser: 'A short formula that washes the day off without the sting.',
-        serum: 'Calms the look of redness and supports a barrier that reacts easily.',
-        moisturizer: 'A quiet, barrier-first finish for skin that flushes.'
-      },
-      ingredients: {
-        cleanser: ['Centella', 'Allantoin', 'Minimal surfactants'],
-        serum: ['Madecassoside', 'Bisabolol', 'Panthenol'],
-        moisturizer: ['Colloidal oatmeal', 'Ceramides', 'Allantoin']
-      }
+      benefit: { cleanser: 'A short formula that washes the day off without the sting.', serum: 'Calms the look of redness and supports a barrier that reacts easily.', moisturizer: 'A quiet, barrier-first finish for skin that flushes.' },
+      ingredients: { cleanser: ['Centella', 'Allantoin', 'Minimal surfactants'], serum: ['Madecassoside', 'Bisabolol', 'Panthenol'], moisturizer: ['Colloidal oatmeal', 'Ceramides', 'Allantoin'] }
     }
   };
 
   const QUESTIONS = [
-    {
-      prompt: 'How does your skin typically feel by midday?',
-      choices: [
-        { key: 'A', text: 'Tight, flaky, or thirsty for moisture', profile: 'dry' },
-        { key: 'B', text: 'Shiny in the T-zone, with visible pores or occasional congestion', profile: 'balancing' },
-        { key: 'C', text: 'Easily flushed, warm, or reactive to new products', profile: 'sensitive' }
-      ]
-    },
-    {
-      prompt: 'What is your daily environment like?',
-      choices: [
-        { key: 'A', text: 'Dry indoor air, cold wind, or low humidity', profile: 'dry' },
-        { key: 'B', text: 'Urban pollution, high humidity, or frequent sweat', profile: 'balancing' },
-        { key: 'C', text: 'High screen time, stress, or frequent sun/temperature shifts', profile: 'sensitive' }
-      ]
-    },
-    {
-      prompt: 'What is your #1 priority for this formula?',
-      choices: [
-        { key: 'A', text: 'Deep hydration and a plump, dewy finish', profile: 'dry' },
-        { key: 'B', text: 'Smooth texture, clarity, and balanced oil production', profile: 'balancing' },
-        { key: 'C', text: 'Redness relief and strengthening a delicate skin barrier', profile: 'sensitive' }
-      ]
-    }
+    { prompt: 'How does your skin typically feel by midday?', choices: [ { key: 'A', text: 'Tight, flaky, or thirsty for moisture', profile: 'dry' }, { key: 'B', text: 'Shiny in the T-zone, with visible pores or occasional congestion', profile: 'balancing' }, { key: 'C', text: 'Easily flushed, warm, or reactive to new products', profile: 'sensitive' } ] },
+    { prompt: 'What is your daily environment like?', choices: [ { key: 'A', text: 'Dry indoor air, cold wind, or low humidity', profile: 'dry' }, { key: 'B', text: 'Urban pollution, high humidity, or frequent sweat', profile: 'balancing' }, { key: 'C', text: 'High screen time, stress, or frequent sun/temperature shifts', profile: 'sensitive' } ] },
+    { prompt: 'What is your #1 priority for this formula?', choices: [ { key: 'A', text: 'Deep hydration and a plump, dewy finish', profile: 'dry' }, { key: 'B', text: 'Smooth texture, clarity, and balanced oil production', profile: 'balancing' }, { key: 'C', text: 'Redness relief and strengthening a delicate skin barrier', profile: 'sensitive' } ] }
   ];
 
-  const quiz = {
-    product: 'serum',
-    step: 0,
-    answers: [null, null, null],
-    name: ''
-  };
-
+  const quiz = { product: 'serum', step: 0, answers: [null, null, null], name: '' };
   let bagTotal = 0;
   let advancing = false;
   let advanceTimer = 0;
@@ -1648,25 +1441,16 @@ html.quiz-open body{overflow:hidden}
 
   function dominant(answers){
     const counts = { dry: 0, balancing: 0, sensitive: 0 };
-    answers.forEach(function(a){
-      if(counts[a] != null) counts[a] += 1;
-    });
+    answers.forEach(function(a){ if(counts[a] != null) counts[a] += 1; });
     let best = answers[0] || 'balancing';
     let bestN = -1;
-    Object.keys(counts).forEach(function(k){
-      if(counts[k] > bestN){
-        bestN = counts[k];
-        best = k;
-      }
-    });
+    Object.keys(counts).forEach(function(k){ if(counts[k] > bestN){ bestN = counts[k]; best = k; } });
     const tied = Object.keys(counts).filter(function(k){ return counts[k] === bestN; });
     if(tied.length > 1 && tied.indexOf(answers[0]) !== -1) return answers[0];
     return best;
   }
 
-  function money(n){
-    return '$' + n;
-  }
+  function money(n){ return '$' + n; }
 
   function setBag(n){
     bagTotal = n;
@@ -1687,12 +1471,8 @@ html.quiz-open body{overflow:hidden}
     });
     const bars = quizProgress.querySelectorAll('span');
     const filled = quiz.step >= 3 ? 3 : quiz.step + 1;
-    bars.forEach(function(bar, i){
-      bar.classList.toggle('is-on', i < filled);
-    });
-    quizKicker.textContent = quiz.step >= 3
-      ? 'your formula'
-      : 'question ' + (quiz.step + 1) + ' of 3';
+    bars.forEach(function(bar, i){ bar.classList.toggle('is-on', i < filled); });
+    quizKicker.textContent = quiz.step >= 3 ? 'your formula' : 'question ' + (quiz.step + 1) + ' of 3';
   }
 
   function focusTitle(){
@@ -1702,30 +1482,17 @@ html.quiz-open body{overflow:hidden}
 
   function renderQuestion(){
     const q = QUESTIONS[quiz.step];
-    const title = el('h2', {
-      class: 'quiz-q',
-      id: 'quizTitle',
-      tabindex: '-1',
-      text: q.prompt
-    });
+    const title = el('h2', { class: 'quiz-q', id: 'quizTitle', tabindex: '-1', text: q.prompt });
     const list = el('div', { class: 'choices', role: 'group', 'aria-label': q.prompt });
     q.choices.forEach(function(choice, index){
-      const btn = el('button', {
-        class: 'choice' + (quiz.answers[quiz.step] === choice.profile ? ' is-selected' : ''),
-        type: 'button',
-        'data-index': String(index)
-      }, [
+      const btn = el('button', { class: 'choice' + (quiz.answers[quiz.step] === choice.profile ? ' is-selected' : ''), type: 'button', 'data-index': String(index) }, [
         el('span', { class: 'choice-key', text: choice.key }),
         el('span', { class: 'choice-copy', text: choice.text })
       ]);
       btn.addEventListener('click', function(){ choose(index); });
       list.appendChild(btn);
     });
-    const back = el('button', {
-      class: 'text-btn quiz-back',
-      type: 'button',
-      text: 'back'
-    });
+    const back = el('button', { class: 'text-btn quiz-back', type: 'button', text: 'back' });
     if(quiz.step === 0) back.setAttribute('disabled', '');
     back.addEventListener('click', goBack);
     stage.replaceChildren(title, list, el('div', { class: 'quiz-nav' }, [back]));
@@ -1736,31 +1503,12 @@ html.quiz-open body{overflow:hidden}
     const profile = PROFILES[dominant(quiz.answers)];
     const displayName = quiz.name.trim();
 
-    const title = el('h2', {
-      class: 'quiz-q',
-      id: 'quizTitle',
-      tabindex: '-1',
-      text: product.name
-    });
+    const title = el('h2', { class: 'quiz-q', id: 'quizTitle', tabindex: '-1', text: product.name });
 
-    const svg = svgEl('svg', {
-      viewBox: product.viewBox,
-      role: 'img',
-      'aria-label': product.name + ', ' + profile.label
-    });
+    const svg = svgEl('svg', { viewBox: product.viewBox, role: 'img', 'aria-label': product.name + ', ' + profile.label });
     const size = product.viewBox.split(' ');
-    svg.appendChild(svgEl('rect', {
-      width: size[2],
-      height: size[3],
-      fill: 'url(#linenP)'
-    }));
-    svg.appendChild(svgEl('use', {
-      href: product.symbol,
-      x: '0',
-      y: '0',
-      width: size[2],
-      height: size[3]
-    }));
+    svg.appendChild(svgEl('rect', { width: size[2], height: size[3], fill: 'url(#linenP)' }));
+    svg.appendChild(svgEl('use', { href: product.symbol, x: '0', y: '0', width: size[2], height: size[3] }));
 
     const bottle = el('div', { class: 'preview-bottle' + (product.jar ? ' is-jar' : '') }, [svg]);
     const label = el('div', { class: 'label-card' }, [
@@ -1769,14 +1517,7 @@ html.quiz-open body{overflow:hidden}
       el('span', { class: 'label-profile', id: 'labelProfile', text: profile.label })
     ]);
 
-    const nameInput = el('input', {
-      id: 'formulaName',
-      type: 'text',
-      maxlength: '32',
-      autocomplete: 'name',
-      placeholder: 'Your name',
-      'aria-label': 'Name on the label'
-    });
+    const nameInput = el('input', { id: 'formulaName', type: 'text', maxlength: '32', autocomplete: 'name', placeholder: 'Your name', 'aria-label': 'Name on the label' });
     nameInput.value = quiz.name;
     nameInput.addEventListener('input', function(){
       quiz.name = nameInput.value;
@@ -1784,28 +1525,16 @@ html.quiz-open body{overflow:hidden}
       const clean = quiz.name.trim();
       if(forEl) forEl.textContent = clean ? 'for ' + clean : 'for you';
     });
-    const nameField = el('label', { class: 'quiz-name' }, [
-      document.createTextNode('name on the label'),
-      nameInput
-    ]);
+    const nameField = el('label', { class: 'quiz-name' }, [ document.createTextNode('name on the label'), nameInput ]);
 
     const visual = el('div', { class: 'formula-visual' }, [bottle, label, nameField]);
 
     const ingredients = el('ul', { class: 'spec-list' });
     profile.ingredients[product.id].forEach(function(item){
-      ingredients.appendChild(el('li', {}, [
-        el('span', { text: 'in formula' }),
-        el('span', { text: item })
-      ]));
+      ingredients.appendChild(el('li', {}, [ el('span', { text: 'in formula' }), el('span', { text: item }) ]));
     });
 
-    const addedNote = el('p', {
-      class: 'bag-note',
-      id: 'bagNote',
-      'aria-live': 'polite',
-      hidden: true,
-      text: ''
-    });
+    const addedNote = el('p', { class: 'bag-note', id: 'bagNote', 'aria-live': 'polite', hidden: true, text: '' });
 
     const addBtn = el('button', { class: 'btn btn-solid', type: 'button', id: 'addBag', text: 'add to bag' });
     addBtn.addEventListener('click', function(){
@@ -1824,10 +1553,7 @@ html.quiz-open body{overflow:hidden}
       el('p', { class: 'formula-why', text: profile.why }),
       ingredients,
       el('p', { class: 'formula-benefit', text: profile.benefit[product.id] }),
-      el('div', { class: 'price-row' }, [
-        el('span', { text: product.name }),
-        el('strong', { text: money(product.price) })
-      ]),
+      el('div', { class: 'price-row' }, [ el('span', { text: product.name }), el('strong', { text: money(product.price) }) ]),
       el('div', { class: 'quiz-actions' }, [addBtn, retake]),
       addedNote
     ]);
@@ -1910,24 +1636,13 @@ html.quiz-open body{overflow:hidden}
     if(!list.length) return;
     const first = list[0];
     const last = list[list.length - 1];
-    if(e.shiftKey && document.activeElement === first){
-      e.preventDefault();
-      last.focus();
-    } else if(!e.shiftKey && document.activeElement === last){
-      e.preventDefault();
-      first.focus();
-    }
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   }
 
   Object.keys(PRODUCTS).forEach(function(id){
     const product = PRODUCTS[id];
-    const btn = el('button', {
-      type: 'button',
-      role: 'radio',
-      'data-product': id,
-      'aria-checked': 'false',
-      text: product.name.replace('Custom ', '')
-    });
+    const btn = el('button', { type: 'button', role: 'radio', 'data-product': id, 'aria-checked': 'false', text: product.name.replace('Custom ', '') });
     btn.addEventListener('click', function(){
       if(quiz.product === id) return;
       quiz.product = id;
@@ -1950,15 +1665,8 @@ html.quiz-open body{overflow:hidden}
 
   document.addEventListener('keydown', function(e){
     if(!quizOpen) return;
-    if(e.key === 'Escape'){
-      e.preventDefault();
-      closeQuiz();
-      return;
-    }
-    if(e.key === 'Tab'){
-      trapFocus(e);
-      return;
-    }
+    if(e.key === 'Escape'){ e.preventDefault(); closeQuiz(); return; }
+    if(e.key === 'Tab'){ trapFocus(e); return; }
     if(quiz.step > 2) return;
     const typing = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA');
     if(typing) return;
@@ -1970,15 +1678,13 @@ html.quiz-open body{overflow:hidden}
   });
 
   /* ----------------------------------------------------------
-     INERTIAL SMOOTH SCROLL (desktop / fine pointer only)
+     SMOOTH SCROLL & PARALLAX
      ---------------------------------------------------------- */
   let smoothTarget  = window.scrollY;
   let smoothCurrent = window.scrollY;
   const smoothEnabled = !reduceMotion && finePointer;
 
-  function maxScroll(){
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
+  function maxScroll(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
 
   if(smoothEnabled){
     window.addEventListener('wheel', function(e){
@@ -1989,14 +1695,10 @@ html.quiz-open body{overflow:hidden}
 
     window.addEventListener('scroll', function(){
       if(quizOpen) return;
-      if(Math.abs(window.scrollY - smoothCurrent) > 2){
-        smoothCurrent = smoothTarget = window.scrollY;
-      }
+      if(Math.abs(window.scrollY - smoothCurrent) > 2){ smoothCurrent = smoothTarget = window.scrollY; }
     }, { passive: true });
 
-    window.addEventListener('resize', function(){
-      smoothCurrent = smoothTarget = window.scrollY;
-    });
+    window.addEventListener('resize', function(){ smoothCurrent = smoothTarget = window.scrollY; });
 
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       a.addEventListener('click', function(e){
@@ -2013,18 +1715,13 @@ html.quiz-open body{overflow:hidden}
     });
   }
 
-  /* ----------------------------------------------------------
-     HERO PARALLAX + RAF LOOP
-     ---------------------------------------------------------- */
   const heroMedia = document.getElementById('heroMedia');
 
   function tick(){
     if(smoothEnabled && !quizOpen){
       smoothCurrent += (smoothTarget - smoothCurrent) * 0.1;
       if(Math.abs(smoothTarget - smoothCurrent) < 0.5) smoothCurrent = smoothTarget;
-      if(Math.abs(window.scrollY - smoothCurrent) > 0.5){
-        window.scrollTo(0, smoothCurrent);
-      }
+      if(Math.abs(window.scrollY - smoothCurrent) > 0.5){ window.scrollTo(0, smoothCurrent); }
     }
 
     if(heroMedia && !reduceMotion){
